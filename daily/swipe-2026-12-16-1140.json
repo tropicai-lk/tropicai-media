@@ -1,0 +1,6 @@
+{"template": "swipe", "hook": "Be honest: have you tried pomegranate soda?", "theme": "fresh", "match_text": "It's a match!",
+ "cards": [{"photo": "photos/fizzy/shot-pineapple.jpg", "name": "Pineapple"},
+           {"photo": "photos/fizzy/shot-mango.jpg", "name": "Mango"},
+           {"photo": "photos/fizzy/shot-sweet-orange.jpg", "name": "Sweet orange"},
+           {"photo": "photos/fizzy/shot-pomegranate.jpg", "name": "Pomegranate soda", "price": "Rs 650"}],
+ "footer": "Sweetened with bee honey"}

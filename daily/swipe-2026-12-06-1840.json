@@ -1,0 +1,5 @@
+{"template": "swipe", "hook": "Let's settle this: which hamper are you?", "theme": "festive", "match_text": "It's a match!",
+ "cards": [{"photo": "photos/hampers/clean/healthy-starter.jpg", "name": "Healthy Starter"},
+           {"photo": "photos/hampers/clean/ultimate-tropicai.jpg", "name": "Ultimate Tropicai"},
+           {"photo": "photos/hampers/clean/santas-sweet-box-2.jpg", "name": "Santa's Sweet Box", "price": "Rs 6,377"}],
+ "footer": "Gift box included"}

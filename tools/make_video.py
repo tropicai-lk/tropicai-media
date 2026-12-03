@@ -288,6 +288,141 @@ def render(spec, out):
     os.replace(tmp, out)
     return DUR
 
+
+def touch_dot(base, x, y, press=0.0, ring=0.0):
+    d = ImageDraw.Draw(base)
+    r = 34 - 6 * press
+    d.ellipse([x - r - 6, y - r - 6, x + r + 6, y + r + 6], fill=(0, 0, 0, 60))
+    d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 230))
+    if ring > 0:
+        R = 40 + 120 * ring
+        d.ellipse([x - R, y - R, x + R, y + R], outline=(255, 255, 255, int(220 * (1 - ring))), width=8)
+
+def heart(size, col):
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    pts = []
+    for k in range(120):
+        a = k / 120 * 2 * math.pi
+        x = 16 * math.sin(a) ** 3; y = 13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)
+        pts.append((size / 2 + x * size / 36, size / 2 - y * size / 36))
+    d.polygon(pts, fill=col)
+    return im
+
+def render_swipe(spec, out):
+    """spec: hook, cards [{photo, name, price}] (2 to 4; the last one is the match), match_text,
+    footer, theme, music. Swipes through the cards like a dating app, the last one is a match."""
+    acc = THEMES.get(spec.get("theme", "gold"), THEMES["gold"])
+    cards = spec["cards"]; n = len(cards)
+    SW = 1.25  # seconds per swiped card
+    T_IN = 0.5; T_MATCH = T_IN + SW * (n - 1); T_OUT = T_MATCH + 3.2; DUR = T_OUT + 2.6
+    N = int(FPS * DUR)
+    bg = cover(Image.open(cards[-1]["photo"]).convert("RGB"), W, H).filter(ImageFilter.GaussianBlur(40)).convert("RGBA")
+    bg.alpha_composite(Image.new("RGBA", (W, H), DARK + (200,)))
+    sprites = [card(Image.open(c["photo"]).convert("RGB")) for c in cards]
+    names = [pill(c["name"].upper(), F(MONT, 46, 800), CREAM, DARK, 36, 18) for c in cards]
+    words, hook_bottom = layout_hook(strip_emoji(spec["hook"]), size=86, top=150, accent=acc)
+    nope = pill("NEXT", F(MONT, 44, 900), (255, 255, 255), DARK, 30, 12)
+    match_sp = text_sprite(spec.get("match_text", "IT'S A MATCH").upper(), F(MONT, 118, 900), acc, stroke=4)
+    hrt = heart(220, acc + (255,))
+    last = cards[-1]
+    stk = sticker(last["price"], acc) if last.get("price") else None
+    foot = pill(spec.get("footer") or "Order at tropicai.net", F(MONT, 36, 600), DARK + (235,), CREAM, 34, 16)
+    logo = Image.open(LOGO).convert("RGBA"); logo = logo.resize((760, int(760 * logo.height / logo.width)), Image.LANCZOS)
+    cta1 = text_sprite("ORDER NOW", F(MONT, 58, 800), CREAM, shadow=False)
+    url_f = F(SERIF, 92, 700); url = "tropicai.net"
+    dust = Dust(30, hash(out) & 0xffff)
+    tmp = out[:-4] + ".part.mp4"
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
+    CY = 1020
+    for i in range(N):
+        t = i / FPS
+        fr = bg.copy(); dust.draw(fr, t, 0.6)
+        # hook stays on top during the swipes
+        for k, (sp, cx, cy) in enumerate(words):
+            p = prog(t, 0.1 + k * 0.08, 0.4 + k * 0.08)
+            if p <= 0: continue
+            ex = in_cubic(prog(t, T_MATCH - 0.2, T_MATCH + 0.2))
+            paste_scaled(fr, sp, cx, cy + (1 - out_cubic(p)) * 40 - ex * 80, out_back(p), clamp(p * 2) * (1 - ex))
+        # stack: draw from the back
+        for c in range(n - 1, -1, -1):
+            t0 = T_IN + SW * c  # moment this card is on top and starts its swipe
+            if c < n - 1:
+                gone = prog(t, t0 + 0.55, t0 + 1.0)
+                if gone >= 1: continue
+            else:
+                gone = 0
+            depth = max(0, c - max(0, int((t - T_IN) // SW)))
+            if c < n - 1 and t >= t0: depth = 0
+            sc = 0.86 - 0.05 * depth if t < t0 else 0.86
+            y = CY + 40 * depth
+            drag = 0
+            if c < n - 1 and t >= t0:
+                hold = prog(t, t0, t0 + 0.55)
+                drag = -60 * math.sin(hold * math.pi / 2) * 0.4 - 1400 * in_cubic(gone)
+            ang = -drag / 40
+            enter = out_back(prog(t, 0, 0.45), 1.2) if c == 0 else 1
+            paste_scaled(fr, sprites[c], W / 2 + drag, y + (1 - enter) * 900, sc * (0.9 + 0.1 * enter), 1, ang)
+            if c < n - 1 and t >= t0 and gone < 1:
+                paste_scaled(fr, names[c], W / 2 + drag, y + 520 * sc, 1, 1, ang)
+                if gone > 0: paste_scaled(fr, nope, W / 2 + drag + 220, y - 380, 1.2, clamp(gone * 3), ang + 12)
+                # finger: press, then swipe left
+                hold = prog(t, t0, t0 + 0.55)
+                touch_dot(fr, W / 2 + 160 + drag * 0.9, y + 200, press=hold, ring=0)
+        # match moment
+        if t >= T_MATCH:
+            tm = t - T_MATCH
+            pt = prog(tm, 0, 0.25)
+            if tm < 0.6: touch_dot(fr, W / 2 + 120, CY + 150, press=pt, ring=prog(tm, 0.2, 0.6))
+            ph = prog(tm, 0.25, 0.75)
+            if 0 < ph < 1:
+                paste_scaled(fr, hrt, W / 2, CY - 50 - 300 * out_cubic(ph), 0.4 + 1.4 * out_cubic(ph), 1 - ph)
+            pm = prog(tm, 0.3, 0.7)
+            if pm > 0:
+                paste_scaled(fr, match_sp, W / 2, 330, out_back(pm, 2.2), clamp(pm * 2), 3 * math.sin(tm * 3))
+            pn = out_cubic(prog(tm, 0.5, 0.9))
+            if pn > 0: paste_scaled(fr, names[-1], W / 2, CY + 470, 1.1, pn)
+            if stk:
+                ps = prog(tm, 0.8, 1.2)
+                if ps > 0: paste_scaled(fr, stk, 860, CY - 400, out_back(ps, 2.4), clamp(ps * 3), -14 + 14 * out_cubic(ps))
+            pf = out_cubic(prog(tm, 1.1, 1.5))
+            if pf > 0: paste_scaled(fr, foot, W / 2, 1760, 1, pf)
+        # outro
+        if t >= T_OUT:
+            wp = in_out(prog(t, T_OUT, T_OUT + 0.55))
+            O = Image.new("RGBA", (W, H), DARK + (255,)); dust.draw(O, t, 0.9)
+            pl = prog(t, T_OUT + 0.1, T_OUT + 0.6)
+            paste_scaled(O, logo, W / 2, 760, 0.6 + 0.4 * out_back(pl, 1.6), clamp(pl * 2))
+            pc = out_cubic(prog(t, T_OUT + 0.8, T_OUT + 1.1))
+            paste_scaled(O, cta1, W / 2, 1180 + (1 - pc) * 40, 1, pc)
+            nn = int(len(url) * prog(t, T_OUT + 1.05, T_OUT + 1.55))
+            if nn:
+                d = ImageDraw.Draw(O); tw = d.textlength(url, font=url_f)
+                d.text(((W - tw) / 2, 1240), url[:nn], font=url_f, fill=acc)
+            if wp < 1:
+                m = Image.new("L", (W, H), 0); R = wp * 1150
+                ImageDraw.Draw(m).ellipse([W / 2 - R, H / 2 - R, W / 2 + R, H / 2 + R], fill=255)
+                fr.paste(O, (0, 0), m)
+                ImageDraw.Draw(fr).ellipse([W / 2 - R - 10, H / 2 - R - 10, W / 2 + R + 10, H / 2 + R + 10], outline=acc, width=11)
+            else:
+                fr = O
+        ff.stdin.write(fr.convert("RGB").tobytes())
+    ff.stdin.close()
+    if ff.wait() != 0: raise SystemExit("ffmpeg failed")
+    finish_audio(tmp, out, spec.get("music"), DUR)
+    return DUR
+
+def finish_audio(tmp, out, music, DUR):
+    tmp2 = out[:-4] + ".mix.mp4"
+    if music and os.path.exists(music):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-stream_loop", "-1", "-i", music, "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-af", f"afade=t=in:d=0.3,afade=t=out:st={DUR - 0.8:.2f}:d=0.8", "-c:a", "aac", "-b:a", "128k",
+                        "-t", f"{DUR:.2f}", "-movflags", "+faststart", tmp2], check=True)
+    else:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "64k", "-t", f"{DUR:.2f}", "-movflags", "+faststart", tmp2], check=True)
+    os.replace(tmp2, out); os.remove(tmp)
+
 if __name__ == "__main__":
     import json
     spec = json.load(open(sys.argv[1]))
@@ -296,4 +431,7 @@ if __name__ == "__main__":
         if spec.get(k) and not os.path.isabs(spec[k]):
             cand = os.path.join(ROOT, spec[k])
             spec[k] = cand if os.path.exists(cand) else os.path.join(base, spec[k])
-    print(f"{render(spec, sys.argv[2]):.1f}s", sys.argv[2])
+    for c in spec.get("cards", []):
+        if not os.path.isabs(c["photo"]): c["photo"] = os.path.join(ROOT, c["photo"])
+    fn = render_swipe if spec.get("template") == "swipe" else render
+    print(f"{fn(spec, sys.argv[2]):.1f}s", sys.argv[2])
