@@ -1,0 +1,5 @@
+{"template": "cart", "hook": "If you're still waiting to order, stop", "theme": "festive", "done_text": "Ordered!",
+ "items": [{"photo": "photos/hampers/clean/healthy-starter.jpg", "name": "Healthy Starter", "price": "Rs 4,715"},
+           {"photo": "photos/hampers/clean/santas-sweet-box-2.jpg", "name": "Santa's Sweet Box", "price": "Rs 6,377"},
+           {"photo": "photos/hampers/clean/grand-tropicai-2.jpg", "name": "Grand Tropicai", "price": "Rs 9,180"}],
+ "footer": "Christmas hampers, delivered"}

@@ -412,6 +412,146 @@ def render_swipe(spec, out):
     finish_audio(tmp, out, spec.get("music"), DUR)
     return DUR
 
+def render_cart(spec, out):
+    """spec: hook, items [{photo, name, price?}] (2 or 3), done_text, footer, theme, music.
+    A phone shows the Tropicai shop; each item is added to the cart, ORDER NOW is tapped,
+    and the products pop out of the screen."""
+    acc = THEMES.get(spec.get("theme", "gold"), THEMES["gold"])
+    items = spec["items"]; n = len(items)
+    PW, PH = 640, 1280; PX, PY = (W - PW) // 2, 520
+    STEP = 1.05; T0 = 0.8; T_ORDER = T0 + STEP * n; T_POP = T_ORDER + 0.7; T_OUT = T_POP + 3.4; DUR = T_OUT + 2.6
+    N = int(FPS * DUR)
+    bg = cover(Image.open(spec.get("background") or items[-1]["photo"]).convert("RGB"), W, H).filter(ImageFilter.GaussianBlur(38)).convert("RGBA")
+    bg.alpha_composite(Image.new("RGBA", (W, H), DARK + (190,)))
+    photos = [Image.open(it["photo"]).convert("RGB") for it in items]
+    shots = [cover(ph, PW - 80, 640).convert("RGBA") for ph in photos]
+    m = Image.new("L", shots[0].size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, m.width - 1, m.height - 1], 36, fill=255)
+    for sh in shots: sh.putalpha(m)
+    thumbs = [card(ph) for ph in photos]
+    words, _ = layout_hook(strip_emoji(spec["hook"]), size=80, top=110, accent=acc)
+    f_name, f_small, f_btn = F(MONT, 44, 800), F(MONT, 30, 600), F(MONT, 40, 900)
+    logo_mark = Image.open(os.path.join(ROOT, "photos", "logo-mark.png")).convert("RGBA").resize((64, 65), Image.LANCZOS)
+    done = text_sprite(spec.get("done_text", "ORDERED").upper(), F(MONT, 104, 900), acc, stroke=4)
+    foot = pill(spec.get("footer") or "Delivered to your door", F(MONT, 40, 700), CREAM, DARK, 36, 18)
+    logo = Image.open(LOGO).convert("RGBA"); logo = logo.resize((760, int(760 * logo.height / logo.width)), Image.LANCZOS)
+    cta1 = text_sprite("ORDER NOW", F(MONT, 58, 800), CREAM, shadow=False)
+    url_f = F(SERIF, 92, 700); url = "tropicai.net"
+    dust = Dust(26, hash(out) & 0xffff)
+    tmp = out[:-4] + ".part.mp4"
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
+    btn_y = 980
+    for i in range(N):
+        t = i / FPS
+        fr = bg.copy(); dust.draw(fr, t, 0.5)
+        for k, (sp, cx, cy) in enumerate(words):
+            p = prog(t, 0.1 + k * 0.08, 0.4 + k * 0.08)
+            if p <= 0: continue
+            ex = in_cubic(prog(t, T_POP - 0.1, T_POP + 0.3))
+            paste_scaled(fr, sp, cx, cy + (1 - out_cubic(p)) * 40 - ex * 80, out_back(p), clamp(p * 2) * (1 - ex))
+        # ---- phone screen ----
+        scr = Image.new("RGBA", (PW, PH), CREAM + (255,)); d = ImageDraw.Draw(scr)
+        d.rectangle([0, 0, PW, 150], fill=DARK + (255,))
+        scr.alpha_composite(logo_mark, (36, 62))
+        d.text((116, 76), "tropicai.net", font=F(SERIF, 40, 700), fill=GOLD2)
+        # cart icon + badge
+        count = sum(1 for k in range(n) if t >= T0 + STEP * k + 0.95)
+        cx0, cy0 = PW - 80, 94
+        d.rounded_rectangle([cx0 - 30, cy0 - 18, cx0 + 26, cy0 + 20], 6, outline=CREAM, width=5)
+        d.ellipse([cx0 - 22, cy0 + 26, cx0 - 10, cy0 + 38], fill=CREAM); d.ellipse([cx0 + 8, cy0 + 26, cx0 + 20, cy0 + 38], fill=CREAM)
+        if count:
+            bump = max(0, 1 - (t - (T0 + STEP * (count - 1) + 0.95)) * 4)
+            r = 22 + 8 * bump
+            d.ellipse([cx0 + 14 - r, cy0 - 30 - r, cx0 + 14 + r, cy0 - 30 + r], fill=acc)
+            s = f"0{count}"; tw = d.textlength(s, font=f_small)
+            d.text((cx0 + 14 - tw / 2, cy0 - 48), s, font=f_small, fill=DARK)
+        if t < T_ORDER:
+            k = min(n - 1, max(0, int((t - T0) // STEP))) if t >= T0 else 0
+            tk = t - (T0 + STEP * k)
+            slide = out_cubic(prog(tk, -0.05, 0.18)) if k > 0 else 1
+            fly = in_cubic(prog(tk, 0.75, 1.0))
+            x = 40 + (1 - slide) * PW
+            if fly < 1:
+                sh = shots[k]
+                if fly > 0:
+                    s2 = 1 - 0.9 * fly
+                    sh = sh.resize((max(1, int(sh.width * s2)), max(1, int(sh.height * s2))), Image.BILINEAR)
+                    x = 40 + (cx0 - 40 - sh.width / 2) * fly; y = 190 + (cy0 - 190) * fly
+                else:
+                    y = 190
+                scr.alpha_composite(sh, (int(x), int(y)))
+            if fly == 0:
+                d.text((x, 860), items[k]["name"], font=f_name, fill=DARK)
+                if items[k].get("price"): d.text((x, 916), items[k]["price"], font=f_small, fill=(90, 90, 80))
+            press = prog(tk, 0.45, 0.65)
+            bx = 40 + (1 - slide) * PW
+            d.rounded_rectangle([bx, btn_y, bx + PW - 80, btn_y + 110], 55, fill=DARK + (255,) if press < 0.5 else (40, 70, 50, 255))
+            lab = "ADD TO CART"; tw = d.textlength(lab, font=f_btn)
+            d.text((bx + (PW - 80 - tw) / 2, btn_y + 32), lab, font=f_btn, fill=CREAM)
+        else:
+            to = t - T_ORDER
+            d.text((40, 200), "Your cart", font=F(MONT, 52, 800), fill=DARK)
+            for k in range(n):
+                th = shots[k].resize((140, 140 * shots[k].height // shots[k].width))
+                scr.alpha_composite(th, (40, 300 + k * 190))
+                d.text((210, 340 + k * 190), items[k]["name"], font=F(MONT, 34, 700), fill=DARK)
+            press = prog(to, 0.25, 0.45)
+            d.rounded_rectangle([40, btn_y + 30, PW - 40, btn_y + 150], 60, fill=acc if press < 0.5 else DARK + (255,))
+            lab = "ORDER NOW"; tw = d.textlength(lab, font=f_btn)
+            d.text(((PW - tw) / 2, btn_y + 66), lab, font=f_btn, fill=DARK if press < 0.5 else CREAM)
+        pm = Image.new("L", (PW, PH), 0); ImageDraw.Draw(pm).rounded_rectangle([0, 0, PW - 1, PH - 1], 60, fill=255)
+        phone = Image.new("RGBA", (PW + 40, PH + 40), (0, 0, 0, 0))
+        ImageDraw.Draw(phone).rounded_rectangle([0, 0, PW + 39, PH + 39], 78, fill=(18, 18, 18, 255))
+        phone.paste(scr, (20, 20), pm)
+        ImageDraw.Draw(phone).rounded_rectangle([PW / 2 - 60, 34, PW / 2 + 60, 62], 14, fill=(18, 18, 18, 255))
+        enter = out_cubic(prog(t, 0, 0.5)); leave = in_cubic(prog(t, T_POP + 0.2, T_POP + 0.8))
+        fr.alpha_composite(phone, (PX - 20, int(PY - 20 + (1 - enter) * 1400 + leave * 1500)))
+        # finger taps
+        if t < T_ORDER and t >= T0:
+            k = min(n - 1, int((t - T0) // STEP)); tk = t - (T0 + STEP * k)
+            if 0.3 < tk < 0.85: touch_dot(fr, PX + PW / 2 + 80, PY + btn_y + 55, press=prog(tk, 0.45, 0.6), ring=prog(tk, 0.55, 0.85))
+        if T_ORDER <= t < T_POP:
+            to = t - T_ORDER
+            touch_dot(fr, PX + PW / 2 + 60, PY + btn_y + 90, press=prog(to, 0.25, 0.4), ring=prog(to, 0.35, 0.7))
+        # products pop out of the screen
+        if t >= T_POP:
+            tp = t - T_POP
+            spots = [(W / 2 - 270, 1180, -8), (W / 2 + 270, 1180, 7), (W / 2, 820, 0)][:n] if n == 3 else [(W / 2 - 230, 1000, -6), (W / 2 + 230, 1000, 6)]
+            order = list(range(n))
+            for k in order:
+                pk = prog(tp, 0.12 * k, 0.12 * k + 0.6)
+                if pk <= 0: continue
+                tx, ty, ang = spots[k]
+                x = W / 2 + (tx - W / 2) * out_cubic(pk); y = PY + 500 + (ty - PY - 500) * out_cubic(pk)
+                paste_scaled(fr, thumbs[k], x, y + 10 * math.sin(t * 2.4 + k), 0.2 + 0.36 * out_back(pk, 1.6), 1, ang)
+            pd = prog(tp, 0.7, 1.1)
+            if pd > 0: paste_scaled(fr, done, W / 2, 330, out_back(pd, 2.2), clamp(pd * 2), 2 * math.sin(tp * 3))
+            pf = out_cubic(prog(tp, 1.0, 1.4))
+            if pf > 0: paste_scaled(fr, foot, W / 2, 1560, 1, pf)
+        if t >= T_OUT:
+            wp = in_out(prog(t, T_OUT, T_OUT + 0.55))
+            O = Image.new("RGBA", (W, H), DARK + (255,)); dust.draw(O, t, 0.9)
+            pl = prog(t, T_OUT + 0.1, T_OUT + 0.6)
+            paste_scaled(O, logo, W / 2, 760, 0.6 + 0.4 * out_back(pl, 1.6), clamp(pl * 2))
+            pc = out_cubic(prog(t, T_OUT + 0.8, T_OUT + 1.1))
+            paste_scaled(O, cta1, W / 2, 1180 + (1 - pc) * 40, 1, pc)
+            nn = int(len(url) * prog(t, T_OUT + 1.05, T_OUT + 1.55))
+            if nn:
+                dd = ImageDraw.Draw(O); tw = dd.textlength(url, font=url_f)
+                dd.text(((W - tw) / 2, 1240), url[:nn], font=url_f, fill=acc)
+            if wp < 1:
+                mm = Image.new("L", (W, H), 0); R = wp * 1150
+                ImageDraw.Draw(mm).ellipse([W / 2 - R, H / 2 - R, W / 2 + R, H / 2 + R], fill=255)
+                fr.paste(O, (0, 0), mm)
+                ImageDraw.Draw(fr).ellipse([W / 2 - R - 10, H / 2 - R - 10, W / 2 + R + 10, H / 2 + R + 10], outline=acc, width=11)
+            else:
+                fr = O
+        ff.stdin.write(fr.convert("RGB").tobytes())
+    ff.stdin.close()
+    if ff.wait() != 0: raise SystemExit("ffmpeg failed")
+    finish_audio(tmp, out, spec.get("music"), DUR)
+    return DUR
+
 def finish_audio(tmp, out, music, DUR):
     tmp2 = out[:-4] + ".mix.mp4"
     if music and os.path.exists(music):
@@ -431,7 +571,8 @@ if __name__ == "__main__":
         if spec.get(k) and not os.path.isabs(spec[k]):
             cand = os.path.join(ROOT, spec[k])
             spec[k] = cand if os.path.exists(cand) else os.path.join(base, spec[k])
-    for c in spec.get("cards", []):
+    for c in spec.get("cards", []) + spec.get("items", []):
         if not os.path.isabs(c["photo"]): c["photo"] = os.path.join(ROOT, c["photo"])
-    fn = render_swipe if spec.get("template") == "swipe" else render
+    if spec.get("background") and not os.path.isabs(spec["background"]): spec["background"] = os.path.join(ROOT, spec["background"])
+    fn = {"swipe": render_swipe, "cart": render_cart}.get(spec.get("template"), render)
     print(f"{fn(spec, sys.argv[2]):.1f}s", sys.argv[2])
