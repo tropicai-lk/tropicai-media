@@ -79,6 +79,13 @@ class Audio:
         x = self.tt(0.04); self.add(t, v * np.sin(2 * np.pi * 1800 * x) * np.exp(-90 * x))
     def thud(self, t, v=0.35):
         x = self.tt(0.3); self.add(t, v * np.sin(2 * np.pi * 80 * x) * np.exp(-14 * x))
+    def impact(self, t=0.0, v=0.55):
+        """Soft cinematic bass hit for the hook (premium, not a meme air horn)."""
+        x = self.tt(0.9); sub = np.sin(2 * np.pi * (55 + 40 * np.exp(-8 * x)) * x) * np.exp(-4 * x)
+        air = self.rng.standard_normal(len(x)).astype(np.float32) * np.exp(-18 * x) * 0.15
+        self.add(t, v * (sub + air))
+    def pop(self, t, v=0.18):
+        x = self.tt(0.08); self.add(t, v * np.sin(2 * np.pi * (900 - 4000 * x) * x) * np.exp(-50 * x))
     def bed(self, start=0.2, melody=None):
         for t in np.arange(start, self.dur - 0.4, 0.5):
             x = self.tt(0.12); self.add(t, 0.05 * self.rng.standard_normal(len(x)).astype(np.float32) * np.exp(-30 * x) * np.sin(2 * np.pi * 6000 * x))
@@ -86,6 +93,8 @@ class Audio:
         for k in range(2):
             for t, f in notes: self.bell(start + k * 4.0 + t, f, 1.3, 0.07)
     def save(self, path):
+        if getattr(self, "hook_hit", True) and not getattr(self, "_hit_done", False):
+            self.impact(0.0); self._hit_done = True
         fade = np.ones(self.n, np.float32); fl = int(0.6 * self.sr); fade[-fl:] = np.linspace(1, 0, fl)
         a = np.clip(self.a * fade / max(1e-6, np.abs(self.a).max()) * 0.9, -1, 1)
         with wave.open(path, "wb") as w:
