@@ -98,22 +98,22 @@ def pill(text, font, bg, fg, padx=44, pady=22):
     return im
 
 def sticker(price, col=GOLD2):
-    r = 150
+    """Premium price tag: deep green disc, fine gold rings, serif price. No 'only', no starburst."""
+    r = 140
     im = Image.new("RGBA", (r * 2 + 40, r * 2 + 40), (0, 0, 0, 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).ellipse([20, 30, 20 + 2 * r, 30 + 2 * r], fill=(0, 0, 0, 140))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
-    d = ImageDraw.Draw(im)
-    pts = []
-    for i in range(48):  # scalloped badge
-        a = i / 48 * 2 * math.pi; rr = r if i % 2 == 0 else r - 12
-        pts.append((20 + r + rr * math.cos(a), 20 + r + rr * math.sin(a)))
-    d.polygon(pts, fill=col)
-    d.ellipse([20 + 26, 20 + 26, 20 + 2 * r - 26, 20 + 2 * r - 26], outline=DARK, width=4)
-    f1, f2 = F(MONT, 44, 700), F(MONT, 72 if len(price) <= 6 else 60, 900)
-    for txt, f, y in (("ONLY", f1, -48), (price, f2, 22)):
+    ImageDraw.Draw(sh).ellipse([20, 30, 20 + 2 * r, 30 + 2 * r], fill=(0, 0, 0, 120))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+    d = ImageDraw.Draw(im); g = (226, 192, 120)
+    d.ellipse([20, 20, 20 + 2 * r, 20 + 2 * r], fill=(18, 52, 38))
+    d.ellipse([28, 28, 12 + 2 * r, 12 + 2 * r], outline=g, width=3)
+    d.ellipse([38, 38, 2 + 2 * r, 2 + 2 * r], outline=g + (120,), width=1)
+    parts = price.split(" ", 1); cur, num = (parts[0], parts[1]) if len(parts) == 2 else ("", price)
+    f1 = F(MONT, 34, 600); f2 = F(SERIF, 78 if len(num) <= 3 else 62 if len(num) <= 5 else 52, 600)
+    for txt, f, y in ((cur.upper(), f1, -40), (num, f2, 22)):
+        if not txt: continue
         w = d.textlength(txt, font=f)
-        d.text((20 + r - w / 2, 20 + r + y - f.size * 0.62), txt, font=f, fill=DARK)
+        d.text((20 + r - w / 2, 20 + r + y - f.size * 0.62), txt, font=f, fill=g)
     return im
 
 def card(photo):

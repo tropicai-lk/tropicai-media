@@ -8,7 +8,7 @@ import os, sys, json, math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_video import W, H, DARK, CREAM, MONT, LOGO, ROOT, F, prog, out_back, out_cubic, in_out, paste_scaled, text_sprite
+from make_video import sticker, SERIF, W, H, DARK, CREAM, MONT, LOGO, ROOT, F, prog, out_back, out_cubic, in_out, paste_scaled, text_sprite
 from make_ice import cutout, star
 from make_fx import Snow, garland, shadowed, rounded, encode, Audio, RED, RED2
 
@@ -77,27 +77,21 @@ prod = shadowed(prod, 26, (0, 26), 170)
 top1 = text_sprite("TROPICAI ADVENT", F(MONT, 46, 800), GOLD, stroke=2)
 top2 = text_sprite(f" {sleeps} SLEEPS TO CHRISTMAS " if sleeps > 1 else " 1 SLEEP TO CHRISTMAS ", F(MONT, 66, 900), CREAM, stroke=3)
 def name_pill(text):
-    f = F(MONT, 54, 800); dm = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    f = F(SERIF, 56, 700); dm = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     w = int(dm.textlength(text, font=f)) + 90
-    while w > W - 80: f = F(MONT, f.size - 4, 800); w = int(dm.textlength(text, font=f)) + 90
+    while w > W - 80: f = F(SERIF, f.size - 4, 700); w = int(dm.textlength(text, font=f)) + 90
     im = Image.new("RGBA", (w, 104), (0, 0, 0, 0)); di = ImageDraw.Draw(im)
     di.rounded_rectangle([0, 0, w - 1, 103], 52, fill=CREAM + (250,))
-    di.text((45, 20), text, font=f, fill=DARK)
+    di.text((45, 16), text, font=f, fill=DARK)
     return im
 pill = name_pill(spec["name"])
 line = text_sprite(spec["line"], F(MONT, 44, 700), CREAM, stroke=2)
-price = None
-if spec.get("price"):
-    price = Image.new("RGBA", (250, 250), (0, 0, 0, 0)); pd = ImageDraw.Draw(price)
-    pts = [(125 + (118 if i % 2 == 0 else 104) * math.cos(math.pi * i / 12), 125 + (118 if i % 2 == 0 else 104) * math.sin(math.pi * i / 12)) for i in range(24)]
-    pd.polygon(pts, fill=GOLD + (255,)); pf_ = F(MONT, 54, 900)
-    for j, tx in enumerate(spec["price"].split(" ", 1)):
-        tw = pd.textlength(tx, font=pf_); pd.text((125 - tw / 2, 70 + j * 60), tx, font=pf_, fill=DARK)
+price = sticker(spec['price']).resize((240, 240), Image.LANCZOS) if spec.get('price') else None
 nxt = spec.get("next_clue")
 if nxt:
     t_tom = text_sprite(f" TOMORROW: DOOR {day + 1} ", F(MONT, 62, 900), GOLD, stroke=3)
     t_clue = text_sprite(f"Clue: {nxt}", F(MONT, 46, 700), CREAM, stroke=2)
-    t_back = text_sprite("Guess it in the comments. Come back to see!", F(MONT, 40, 700), CREAM, stroke=2)
+    t_back = text_sprite("Reply with your guess. Come back tomorrow!", F(MONT, 40, 700), CREAM, stroke=2)
 else:
     t_tom = text_sprite("TOMORROW IS CHRISTMAS", F(MONT, 62, 900), GOLD, stroke=3)
     t_clue = text_sprite("Thank you for opening every door with us", F(MONT, 40, 700), CREAM, stroke=2)
