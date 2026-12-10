@@ -1,1 +1,40 @@
-{"photo": "photos/fizzy/shot-mango.jpg", "mirror_fix": true, "hook": "Replace your mango juice with this", "product": "Mango ginger bug soda", "price": "Rs 650", "accent": [242, 160, 40]}
+{
+ "flavours": [
+  {
+   "photo": "photos/fizzy/shot-mango.jpg",
+   "name": "Mango",
+   "clean_side": "left"
+  },
+  {
+   "photo": "photos/fizzy/shot-pineapple.jpg",
+   "name": "Pineapple",
+   "clean_side": "right"
+  },
+  {
+   "photo": "photos/fizzy/bottle-sweet-orange.jpg",
+   "name": "Sweet orange",
+   "clean_side": "right"
+  },
+  {
+   "photo": "photos/fizzy/shot-watermelon.jpg",
+   "name": "Watermelon",
+   "clean_side": "left"
+  },
+  {
+   "photo": "photos/fizzy/shot-lime.jpg",
+   "name": "Lime",
+   "clean_side": "left"
+  }
+ ],
+ "mirror_fix": true,
+ "hook": "Replace your juice with this",
+ "product": "Ginger bug sodas",
+ "price": "Rs 700",
+ "lineup_title": "5 flavours",
+ "lineup_sub": "Sweetened with bee honey",
+ "accent": [
+  242,
+  160,
+  40
+ ]
+}

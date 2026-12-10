@@ -9,11 +9,37 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_video import (W, H, FPS, DARK, CREAM, GOLD2, MONT, LOGO, F, clamp, prog, out_cubic,
                         out_back, in_out, paste_scaled, text_sprite, layout_hook, pill, sticker, strip_emoji)
 
-DUR = 9.0
+DUR = 9.5
+SWITCHES = [4.0, 4.6, 5.2, 5.8]
+LINEUP = 6.5
 STRIKES = [0.55, 1.35, 2.15]
 SHATTER = 2.9
 
-def cutout(photo, mirror_fix=False):
+def clean_bottle(a, side=None):
+    """Bottle photos often have fruit beside or in front of the bottle. Keep only the bottle's columns,
+    then copy the cleaner side over the other side near the bottom (never across the label text)."""
+    al = a[:, :, 3]
+    ys = np.nonzero(al.max(1) > 128)[0]; top, bot = ys.min(), ys.max(); hgt = bot - top
+    row = al[top + int(hgt * 0.5)] > 200
+    runs, start = [], None
+    for x, v in enumerate(list(row) + [False]):
+        if v and start is None: start = x
+        if not v and start is not None: runs.append((start, x - 1)); start = None
+    L, R = max(runs, key=lambda r: r[1] - r[0]); cx = (L + R) // 2; half = (R - L) // 2 + 3
+    a[:, : max(0, cx - half)] = 0; a[:, cx + half + 1:] = 0
+    y0 = top + int(hgt * 0.87); y1 = top + int(hgt * 0.74)
+    lc = (a[y1:, cx - half: cx, 3] > 200).sum(); rc = (a[y1:, cx + 1: cx + half + 1, 3] > 200).sum()
+    left_clean = (lc >= rc) if side is None else side == "left"
+    rng = range(cx, cx + half + 1) if left_clean else range(cx - half, cx + 1)
+    for x in rng:
+        mx = 2 * cx - x
+        if not (0 <= mx < a.shape[1]): continue
+        a[y0:, x] = a[y0:, mx]
+        if abs(x - cx) > half * 0.72: a[y1:y0, x] = a[y1:y0, mx]
+    a[:, :, 3] = np.where(a[:, :, 3] > 30, a[:, :, 3], 0)
+    return a
+
+def cutout(photo, mirror_fix=False, side=None):
     cache = os.path.splitext(photo)[0] + ".cut.png"
     if os.path.exists(cache):
         im = Image.open(cache).convert("RGBA")
@@ -22,19 +48,7 @@ def cutout(photo, mirror_fix=False):
         im = remove(Image.open(photo), session=new_session("u2net")).convert("RGBA")
         im.save(cache)
     a = np.array(im)
-    if mirror_fix:  # bottles are symmetric: copy the clean left half over the bottom right (hand, fruit or shadow)
-        al = a[:, :, 3]
-        cols = np.where(al[: al.shape[0] // 3].max(0) > 128)[0]
-        cx = int(round((cols.min() + cols.max()) / 2))
-        ys, xs = np.nonzero(al > 128); y0 = ys.min() + int((ys.max() - ys.min()) * 0.875)
-        for x in range(cx, a.shape[1]):
-            mx = 2 * cx - x
-            a[y0:, x] = a[y0:, mx] if mx >= 0 else 0
-        half = cols.max() - cx; y1 = ys.min() + int((ys.max() - ys.min()) * 0.76)
-        for x in range(cx + int(half * 0.78), a.shape[1]):  # the outer edge only, so label text is never mirrored
-            mx = 2 * cx - x
-            a[y1:y0, x] = a[y1:y0, mx] if mx >= 0 else 0
-        a[:, :, 3] = np.where(a[:, :, 3] > 30, a[:, :, 3], 0)
+    if mirror_fix: a = clean_bottle(a, side)
     im = Image.fromarray(a)
     return im.crop(im.getbbox())
 
@@ -134,6 +148,11 @@ def make_audio(path):
     L = int(1.6 * sr); tt = np.arange(L) / sr  # fizz
     fz = rng.standard_normal(L).astype(np.float32); fz = np.concatenate([[0], np.diff(fz)]) * 0.12
     add(3.6, fz * np.minimum(1, tt * 4) * np.exp(-1.6 * tt))
+    for t in SWITCHES:  # whoosh and pop on each flavour switch
+        L = int(0.25 * sr); tt = np.arange(L) / sr
+        add(t - 0.08, 0.10 * rng.standard_normal(L).astype(np.float32) * np.sin(np.pi * tt / 0.25))
+        add(t, 0.35 * np.sin(2 * np.pi * (500 + 900 * tt) * tt) * np.exp(-25 * tt))
+    for k, t in enumerate(np.arange(LINEUP, LINEUP + 0.5, 0.1)): add(t, bell(1046 + 130 * k, 0.6, 0.08))
     melody = [(4.0, 784), (4.3, 988), (4.6, 1175), (4.9, 1568), (5.6, 1319), (5.9, 1175), (6.2, 988), (6.8, 1175), (7.2, 1568)]
     for t, f in melody: add(t, bell(f, 1.4, 0.12))
     for t in np.arange(3.9, DUR - 0.3, 0.6):  # soft sleigh bell shake on the beat
@@ -146,8 +165,22 @@ def make_audio(path):
 
 def render(spec, out, preview=None):
     accent = tuple(spec.get("accent", [235, 150, 50]))
-    prod = cutout(spec["photo"], spec.get("mirror_fix", False))
-    PH = 1080; ps = prod.resize((int(prod.width * PH / prod.height), PH), Image.LANCZOS)
+    flav = spec.get("flavours") or [{"photo": spec["photo"], "name": spec["product"]}]
+    PH = 1080; sprites = []
+    for fl in flav:
+        pr = cutout(fl["photo"], spec.get("mirror_fix", False), fl.get("clean_side"))
+        sprites.append(pr.resize((int(pr.width * PH / pr.height), PH), Image.LANCZOS))
+    ps = sprites[0]
+    flav_pills = [pill(fl["name"].upper(), F(MONT, 50, 800), DARK + (255,), CREAM) for fl in flav]
+    LH = 560; small = [sp.resize((int(sp.width * LH / sp.height), LH), Image.LANCZOS) for sp in sprites]
+    gap = 14; total = sum(sp.width for sp in small) + gap * (len(small) - 1)
+    if total > W - 60:
+        k = (W - 60) / total; small = [sp.resize((int(sp.width * k), int(sp.height * k)), Image.LANCZOS) for sp in small]
+        total = sum(sp.width for sp in small) + gap * (len(small) - 1)
+    lx = []; x = (W - total) / 2
+    for sp in small: lx.append(x + sp.width / 2); x += sp.width + gap
+    head = text_sprite(spec.get("lineup_title", "").upper(), F(MONT, 92, 900), accent, stroke=3) if spec.get("lineup_title") else None
+    sub = text_sprite(spec.get("lineup_sub", "").upper(), F(MONT, 46, 800), CREAM, stroke=2) if spec.get("lineup_sub") else None
     cx, cy = W // 2, 1060
     frozen = ps.filter(ImageFilter.GaussianBlur(4))
     fa = np.array(frozen).astype(np.float32); fa[..., :3] = fa[..., :3] * 0.72 + np.array([150, 190, 225]) * 0.28
@@ -206,8 +239,13 @@ def render(spec, out, preview=None):
         if broken:
             f.alpha_composite(rim)
             # product rises: pops clear, then lifts towards camera
-            rise = out_back(prog(t, SHATTER, SHATTER + 0.7), 1.4); lift = in_out(prog(t, 4.2, 5.6))
-            sc = 0.92 + 0.08 * rise + 0.08 * lift + 0.015 * math.sin(t * 2)
+            rise = out_back(prog(t, SHATTER, SHATTER + 0.7), 1.4); lift = 0.0
+            idx = min(len(sprites) - 1, sum(1 for sw in SWITCHES[: len(sprites) - 1] if t >= sw))
+            last_sw = max([SHATTER] + [sw for sw in SWITCHES[: len(sprites) - 1] if t >= sw])
+            pop = out_back(prog(t, last_sw, last_sw + 0.28), 2.2) if last_sw > SHATTER else 1.0
+            exitk = in_out(prog(t, LINEUP - 0.15, LINEUP + 0.25)) if len(sprites) > 1 else 0.0
+            sc = (0.92 + 0.08 * rise + 0.015 * math.sin(t * 2)) * (0.78 + 0.22 * pop) * (1 - 0.55 * exitk)
+            ps = sprites[idx]
             shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             ImageDraw.Draw(shadow).ellipse([cx - ps.width * .45 * sc, cy + PH * .42 * sc + 40 * lift, cx + ps.width * .45 * sc, cy + PH * .52 * sc + 60 * lift], fill=(10, 30, 60, int(150 - 60 * lift)))
             f.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(30 + 30 * lift)))
@@ -216,10 +254,20 @@ def render(spec, out, preview=None):
             if frost > 0:
                 fr = np.array(ps).astype(np.float32); fr[..., :3] = fr[..., :3] * (1 - 0.35 * frost) + 235 * 0.35 * frost
                 sprite = Image.fromarray(fr.astype(np.uint8))
-            paste_scaled(f, sprite, cx, cy - 70 * lift, sc)
+            paste_scaled(f, sprite, cx, cy - 70 * lift, sc, 1 - exitk)
+            if last_sw > SHATTER and t - last_sw < 0.3:  # burst ring on each switch
+                k = (t - last_sw) / 0.3; bl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(bl); R = 120 + 520 * k
+                bd.ellipse([cx - R, cy - R, cx + R, cy + R], outline=accent + (int(230 * (1 - k)),), width=22)
+                f.alpha_composite(bl.filter(ImageFilter.GaussianBlur(5)))
+            if exitk > 0:  # the line up of every flavour
+                for i, (sp, x) in enumerate(zip(small, lx)):
+                    k = out_back(prog(t, LINEUP + 0.08 * i, LINEUP + 0.08 * i + 0.4), 1.8)
+                    paste_scaled(f, sp, x, 1090 + 30 * math.sin(t * 2 + i), k)
+                if head: paste_scaled(f, head, W / 2, 330, out_back(prog(t, LINEUP + 0.2, LINEUP + 0.55)))
+                if sub: paste_scaled(f, sub, W / 2, 450, out_back(prog(t, LINEUP + 0.35, LINEUP + 0.7)))
             d = ImageDraw.Draw(f)
             for sx, sy, ss, ph in sparks:
-                a = max(0, math.sin(t * 4 + ph)) * 255 * prog(t, SHATTER + 0.3, SHATTER + 0.8)
+                a = max(0, math.sin(t * 4 + ph)) * 255 * prog(t, SHATTER + 0.3, SHATTER + 0.8) * (1 - exitk)
                 if a > 10: star(d, cx + sx * ps.width * sc, cy - 70 * lift + sy * PH * sc, ss * (0.6 + 0.4 * math.sin(t * 6 + ph)), a)
             # flying shards
             st = t - SHATTER
@@ -252,12 +300,15 @@ def render(spec, out, preview=None):
                 pin = out_back(prog(t, 0.04 * i, 0.04 * i + 0.3))
                 paste_scaled(f, sp, x, y, pin, ha)
         # name pill and price
-        if t >= 5.4:
-            pk = out_back(prog(t, 5.4, 5.8)); fade = 1 - prog(t, 8.6, 9.0)
-            paste_scaled(f, name, W / 2, 1745, pk, 1 - prog(t, 6.9, 7.1))
-            paste_scaled(f, stick, W - 150, 760, out_back(prog(t, 5.7, 6.1)), fade, angle=-12)
-        if t >= 7.0:
-            k = out_cubic(prog(t, 7.0, 7.4))
+        if t >= SHATTER + 0.3:
+            last = max([SHATTER + 0.3] + [sw for sw in SWITCHES[: len(sprites) - 1] if t >= sw])
+            pk = out_back(prog(t, last, last + 0.3))
+            paste_scaled(f, flav_pills[idx if broken else 0], W / 2, 1745, pk, 1 - prog(t, LINEUP - 0.2, LINEUP))
+        if t >= 4.0:
+            fade = 1 - prog(t, LINEUP - 0.2, LINEUP)
+            paste_scaled(f, stick, W - 150, 760, out_back(prog(t, 4.0, 4.4)), fade, angle=-12)
+        if t >= LINEUP + 0.6:
+            k = out_cubic(prog(t, LINEUP + 0.6, LINEUP + 1.0))
             paste_scaled(f, endcard, W / 2, 1700 + 60 * (1 - k), 1.0, k)
         frame = f.convert("RGB")
         if ox or oy: frame = ImageChops.offset(frame, ox, oy)
@@ -274,6 +325,8 @@ def render(spec, out, preview=None):
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1]))
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    if not os.path.isabs(spec["photo"]): spec["photo"] = os.path.join(root, spec["photo"])
+    fix = lambda p: p if os.path.isabs(p) else os.path.join(root, p)
+    if "photo" in spec: spec["photo"] = fix(spec["photo"])
+    for fl in spec.get("flavours", []): fl["photo"] = fix(fl["photo"])
     pv = [float(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 else None
     render(spec, sys.argv[2], pv)
