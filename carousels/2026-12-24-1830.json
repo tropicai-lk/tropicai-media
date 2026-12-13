@@ -1,0 +1,55 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "media/chocolates/cardamom.jpg",
+   "kicker": "The underrated one",
+   "title": "Cardamom chocolate deserves more love.",
+   "sub": "Swipe and tell us if you agree."
+  },
+  {
+   "type": "tip",
+   "title": "Cardamom is in every Sri Lankan kitchen.",
+   "body": "In milk tea. In wattalappam. In Christmas cake. So we put it in chocolate."
+  },
+  {
+   "type": "grid",
+   "title": "The Christmas box",
+   "items": [
+    [
+     "Kithul treacle",
+     "media/chocolates/kithul-treacle.jpg"
+    ],
+    [
+     "Kithul jaggery",
+     "media/chocolates/kithul-jaggery.jpg"
+    ],
+    [
+     "Cardamom",
+     "media/chocolates/cardamom.jpg"
+    ],
+    [
+     "Peanut",
+     "media/chocolates/peanut.jpg"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "How to taste it properly",
+   "steps": [
+    "Let it melt slowly on your tongue. Don't bite.",
+    "Notice the cardamom, warm and floral.",
+    "Finish with a sip of plain tea."
+   ],
+   "photo": "media/chocolates/mix.jpg"
+  },
+  {
+   "type": "cta",
+   "photo": "media/chocolates/mix.jpg",
+   "question": "Team cardamom or team kithul?",
+   "body": "Tell us in the comments.",
+   "price": "Rs 100 a piece  \u00b7  box of 12 Rs 1,000"
+  }
+ ]
+}

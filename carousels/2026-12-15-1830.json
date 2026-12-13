@@ -1,0 +1,58 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "book/media/kithul-palm.jpg",
+   "kicker": "From Lakshapana",
+   "title": "Pittu, made from a palm tree.",
+   "sub": "Most people have never tasted it. Swipe to see how it's made."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/lk-hills.jpg",
+   "title": "Before flour came in packets",
+   "body": "Families in the hills made flour from the kithul palm itself. The same palm that gives us treacle."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/kithul-flour.jpg",
+   "title": "So what is kithul flour?",
+   "body": "A soft, fine starch from the pith inside the palm's trunk. Nothing added.",
+   "photo_h": 760
+  },
+  {
+   "type": "steps",
+   "title": "How it's traditionally made",
+   "steps": [
+    "A mature kithul palm is felled and split open.",
+    "The soft pith inside is pounded.",
+    "It's washed in water, and the starch settles to the bottom.",
+    "The starch is dried into a fine flour."
+   ],
+   "photo": "book/media/kithul-palm.jpg"
+  },
+  {
+   "type": "steps",
+   "title": "Kithul pittu at home",
+   "steps": [
+    "Mix kithul flour with grated coconut and a pinch of salt.",
+    "Sprinkle in warm water and rub until it forms soft crumbs.",
+    "Steam it in a pittu bamboo or mould.",
+    "Serve hot with coconut milk and a curry."
+   ],
+   "photo": "book/media/kithul-flour.jpg"
+  },
+  {
+   "type": "tip",
+   "title": "Not just for pittu.",
+   "body": "Use it for kithul kanda (porridge), to thicken sweets, or for that old family recipe nobody makes anymore."
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/kithul-flour.jpg",
+   "question": "Who made kithul pittu in your family?",
+   "body": "Tell us in the comments.",
+   "price": "250g Rs 500  \u00b7  500g Rs 1,000"
+  }
+ ]
+}

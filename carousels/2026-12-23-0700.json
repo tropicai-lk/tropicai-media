@@ -1,0 +1,7 @@
+{"slides": [
+ {"type": "hook", "photo": "src/products/santas-sweet-box.jpg", "kicker": "Last day to order", "title": "A gift they'll open again on Boxing Day.", "sub": "And the day after that. Swipe."},
+ {"type": "grid", "title": "What's inside", "items": [["Christmas chocolates", "media/chocolates/mix.jpg"], ["Flavoured peanuts", "src/products/jars-four.jpg"], ["Peanut butter & spread", "src/products/pb-and-spread.jpg"], ["Ginger bug sodas", "src/products/fizzy-bottle-pineapple.jpg"]]},
+ {"type": "steps", "title": "Why it lasts past Christmas", "steps": ["Chocolates for Christmas Day.", "Peanuts for the slow evenings after.", "Peanut butter and spread for January breakfasts.", "Sodas saved for New Year's Eve."], "photo": "src/products/santas-sweet-box.jpg"},
+ {"type": "tip", "title": "Packed by hand.", "body": "Every Santa's Sweet Box is packed at home by the two of us, with a lot of ribbon."},
+ {"type": "cta", "photo": "src/products/santas-sweet-box.jpg", "question": "Who's the last name on your list?", "body": "Tag them. We won't tell.", "price": "Santa's Sweet Box  ·  Rs 6,377"}
+]}
