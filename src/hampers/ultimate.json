@@ -1,0 +1,17 @@
+{"hook": "Everything we make, in one basket", "product": "The Ultimate Tropicai Christmas", "price": "Rs 13,490",
+ "hamper": "src/products/hampers-ultimate-tropicai-photo.jpg", "step": 0.42,
+ "items": [
+  {"name": "12 Christmas chocolates", "photo": "src/products/chocolates-mix.jpg"},
+  {"name": "Kithul peanuts", "photo": "src/products/jar-kithul.jpg"},
+  {"name": "Chocolate peanuts", "photo": "src/products/jar-chocolate.jpg"},
+  {"name": "Spicy peanuts", "photo": "src/products/jar-spicy.jpg"},
+  {"name": "Peanut butter", "photo": "src/products/peanut-butter.jpg"},
+  {"name": "Peanut chocolate spread", "photo": "src/products/choc-spread.jpg"},
+  {"name": "Pineapple ginger bug soda", "photo": "src/products/fizzy-bottle-pineapple.jpg"},
+  {"name": "Watermelon ginger bug soda", "photo": "src/products/fizzy-bottle-watermelon.jpg"},
+  {"name": "Kithul treacle 450g", "photo": "src/products/kithul-treacle.jpg"},
+  {"name": "Kithul jaggery", "photo": "src/products/kithul-jaggery.jpg"},
+  {"name": "Beli mal tea 100g", "photo": "src/products/beli-mal.jpg"},
+  {"name": "Peanuts 500g", "photo": "src/products/peanuts.jpg"},
+  {"name": "Olu haal 500g", "photo": "src/products/water-lily-rice.jpg"},
+  {"name": "Meneri 500g", "photo": "src/products/meneri-rice.jpg"}]}

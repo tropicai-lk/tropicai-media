@@ -1,0 +1,12 @@
+{"hook": "Nine gifts in one box", "product": "The Grand Tropicai Christmas", "price": "Rs 8,930",
+ "hamper": "src/products/hampers-grand-tropicai-photo.jpg", "step": 0.55,
+ "items": [
+  {"name": "12 Christmas chocolates", "photo": "src/products/chocolates-mix.jpg"},
+  {"name": "Spicy peanuts", "photo": "src/products/jar-spicy.jpg"},
+  {"name": "Chocolate peanuts", "photo": "src/products/jar-chocolate.jpg"},
+  {"name": "Kithul peanuts", "photo": "src/products/jar-kithul.jpg"},
+  {"name": "Peanut butter", "photo": "src/products/peanut-butter.jpg"},
+  {"name": "Peanut chocolate spread", "photo": "src/products/choc-spread.jpg"},
+  {"name": "Pineapple ginger bug soda", "photo": "src/products/fizzy-bottle-pineapple.jpg"},
+  {"name": "Kithul treacle 450g", "photo": "src/products/kithul-treacle.jpg"},
+  {"name": "Kithul jaggery 450g", "photo": "src/products/kithul-jaggery.jpg"}]}
