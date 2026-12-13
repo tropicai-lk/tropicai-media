@@ -1,9 +1,75 @@
-{"slides": [
- {"type": "hook", "photo": "src/products/jars-four.jpg", "kicker": "From our land in Thanamalwila", "title": "We know exactly where these peanuts grew.", "sub": "Most people can't say that about theirs. Swipe."},
- {"type": "story", "photo": "book/media/tw-land.jpg", "title": "It starts on our own land", "body": "We grow our peanuts on our land in Thanamalwila, in Sri Lanka's dry zone."},
- {"type": "story", "photo": "media/peanuts.jpg", "photo_h": 640, "title": "Then we roast them ourselves", "body": "In small batches, and flavour them by hand. Nothing leaves us that we haven't tasted."},
- {"type": "grid", "title": "Four ways to eat a peanut", "items": [["Classic", "src/products/jar-classic.jpg"], ["Chocolate", "src/products/jar-chocolate.jpg"], ["Kithul", "src/products/jar-kithul.jpg"], ["Spicy", "src/products/jar-spicy.jpg"]]},
- {"type": "steps", "title": "Which jar is yours?", "steps": ["Classic: just roasted peanuts, for purists.", "Chocolate: coated in chocolate, for the sweet tooth.", "Kithul: coated in kithul, gently caramel sweet.", "Spicy: for the one who adds chilli to everything."], "photo": "src/products/jars-four-2.jpg"},
- {"type": "steps", "title": "Ways to enjoy them", "steps": ["With an evening cup of plain tea.", "Tossed over a salad or rice bowl.", "Chocolate ones crushed over ice cream.", "In a lunchbox, instead of a packet of chips."], "photo": "src/products/jar-spicy.jpg"},
- {"type": "cta", "photo": "src/products/jars-four.jpg", "question": "If you could keep one jar for Christmas, which is it?", "body": "Classic, chocolate, kithul or spicy. Tell us below.", "price": "Rs 550 a jar  ·  100 g"}
-]}
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "src/products/jars-four.jpg",
+   "kicker": "Farm direct from Thanamalwila",
+   "title": "We know exactly who grew these peanuts.",
+   "sub": "Most people can't say that about theirs. Swipe."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/tw-land.jpg",
+   "title": "Straight from the farmers",
+   "body": "We buy our peanuts directly from farmers in Thanamalwila, in Sri Lanka's dry zone. No middlemen in between."
+  },
+  {
+   "type": "story",
+   "photo": "media/peanuts.jpg",
+   "photo_h": 640,
+   "title": "Then we roast them ourselves",
+   "body": "In small batches, and flavour them by hand. Nothing leaves us that we haven't tasted."
+  },
+  {
+   "type": "grid",
+   "title": "Four ways to eat a peanut",
+   "items": [
+    [
+     "Classic",
+     "src/products/jar-classic.jpg"
+    ],
+    [
+     "Chocolate",
+     "src/products/jar-chocolate.jpg"
+    ],
+    [
+     "Kithul",
+     "src/products/jar-kithul.jpg"
+    ],
+    [
+     "Spicy",
+     "src/products/jar-spicy.jpg"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "Which jar is yours?",
+   "steps": [
+    "Classic: just roasted peanuts, for purists.",
+    "Chocolate: coated in chocolate, for the sweet tooth.",
+    "Kithul: coated in kithul, gently caramel sweet.",
+    "Spicy: for the one who adds chilli to everything."
+   ],
+   "photo": "src/products/jars-four-2.jpg"
+  },
+  {
+   "type": "steps",
+   "title": "Ways to enjoy them",
+   "steps": [
+    "With an evening cup of plain tea.",
+    "Tossed over a salad or rice bowl.",
+    "Chocolate ones crushed over ice cream.",
+    "In a lunchbox, instead of a packet of chips."
+   ],
+   "photo": "src/products/jar-spicy.jpg"
+  },
+  {
+   "type": "cta",
+   "photo": "src/products/jars-four.jpg",
+   "question": "If you could keep one jar for Christmas, which is it?",
+   "body": "Classic, chocolate, kithul or spicy. Tell us below.",
+   "price": "Rs 550 a jar  \u00b7  100 g"
+  }
+ ]
+}

@@ -2,53 +2,45 @@
  "slides": [
   {
    "type": "hook",
-   "photo": "media/chocolates/cardamom.jpg",
-   "kicker": "The underrated one",
-   "title": "Cardamom chocolate deserves more love.",
-   "sub": "Swipe and tell us if you agree."
+   "photo": "media/chocolates/kithul-treacle.jpg",
+   "kicker": "From Lakshapana to your Christmas box",
+   "title": "This chocolate started at the top of a palm tree.",
+   "sub": "Swipe to follow it down."
   },
   {
-   "type": "tip",
-   "title": "Cardamom is in every Sri Lankan kitchen.",
-   "body": "In milk tea. In wattalappam. In Christmas cake. So we put it in chocolate."
-  },
-  {
-   "type": "grid",
-   "title": "The Christmas box",
-   "items": [
-    [
-     "Kithul treacle",
-     "media/chocolates/kithul-treacle.jpg"
-    ],
-    [
-     "Kithul jaggery",
-     "media/chocolates/kithul-jaggery.jpg"
-    ],
-    [
-     "Cardamom",
-     "media/chocolates/cardamom.jpg"
-    ],
-    [
-     "Peanut",
-     "media/chocolates/peanut.jpg"
-    ]
-   ]
+   "type": "story",
+   "photo": "book/media/kithul-palm.jpg",
+   "title": "Once a day, every day, someone climbs.",
+   "body": "Amare mama, Jayantha, Kapila and Sudu mahaththaya have worked the wild kithul palms of Lakshapana for decades."
   },
   {
    "type": "steps",
-   "title": "How to taste it properly",
+   "title": "From flower to treacle",
    "steps": [
-    "Let it melt slowly on your tongue. Don't bite.",
-    "Notice the cardamom, warm and floral.",
-    "Finish with a sip of plain tea."
+    "They slice the kithul flower at the top of the palm.",
+    "The sap drips into a clay pot.",
+    "It's boiled down over a wood fire.",
+    "Slowly, it thickens into dark, glossy treacle."
    ],
-   "photo": "media/chocolates/mix.jpg"
+   "photo": "book/media/k5-treacle.jpg"
+  },
+  {
+   "type": "story",
+   "photo": "media/chocolates/kithul-treacle.jpg",
+   "photo_h": 600,
+   "title": "Then it meets chocolate",
+   "body": "We fold that kithul treacle into dark chocolate, for a softer, rounder sweetness with a gentle caramel note."
+  },
+  {
+   "type": "tip",
+   "title": "Sweet, with a story.",
+   "body": "Every piece goes back to four men, a wild palm and a wood fire in the hills of Lakshapana."
   },
   {
    "type": "cta",
    "photo": "media/chocolates/mix.jpg",
-   "question": "Team cardamom or team kithul?",
-   "body": "Tell us in the comments.",
+   "question": "Would you try chocolate made with kithul treacle?",
+   "body": "Yes or no, tell us in the comments.",
    "price": "Rs 100 a piece  \u00b7  box of 12 Rs 1,000"
   }
  ]

@@ -55,7 +55,7 @@ def chrome(im, i, n, dark):
 
 def s_hook(sl):
     im = cover(P(sl["photo"]), W, H).convert("RGBA")
-    g = np.zeros((H, W, 4), np.uint8); a = np.clip((np.arange(H) - 380) / 760, 0, 1) ** 1.2 * 240
+    g = np.zeros((H, W, 4), np.uint8); a = np.clip((np.arange(H) - 300) / 560, 0, 1) ** 1.1 * 245
     g[..., :3] = (8, 20, 13); g[..., 3] = a[:, None]; top = np.clip((240 - np.arange(H)) / 240, 0, 1) * 150
     g[..., 3] = np.maximum(g[..., 3], top[:, None].astype(np.uint8))
     im.alpha_composite(Image.fromarray(g, "RGBA")); d = ImageDraw.Draw(im)
