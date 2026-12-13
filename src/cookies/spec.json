@@ -1,0 +1,6 @@
+{"hook": "Four ingredients. Nothing else.",
+ "story": ["Buttery and crumbly,", "with a warm ginger finish."],
+ "story_y": 1330, "story_end": 5.4, "panel_t": 5.8,
+ "panel_title": "THE WHOLE LIST",
+ "items": ["Kurakkan flour", "Butter", "Kithul treacle", "Ginger"],
+ "product": "Kurakkan Cookies", "dur": 12.0, "fit": true, "fit_y": 240}

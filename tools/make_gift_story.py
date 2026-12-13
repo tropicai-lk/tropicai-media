@@ -14,6 +14,13 @@ preview = [float(x) for x in sys.argv[4:]] or None
 
 src = cv2.cvtColor(cv2.imread(photo), cv2.COLOR_BGR2RGB)
 s = max(W / src.shape[1], H / src.shape[0]); base = cv2.resize(src, (int(src.shape[1] * s) + 2, int(src.shape[0] * s) + 2), interpolation=cv2.INTER_LANCZOS4)
+if spec.get("fit"):  # whole photo at full width over a blurred, darkened fill
+    cx_ = (base.shape[1] - W) // 2; base = base[:H + 2, cx_:cx_ + W + 2]
+    fill = cv2.GaussianBlur(cv2.resize(base, (base.shape[1] // 4, base.shape[0] // 4)), (0, 0), 12)
+    fill = (cv2.resize(fill, (base.shape[1], base.shape[0])) * 0.55).astype(np.uint8)
+    fw = base.shape[1]; ph_ = int(src.shape[0] * fw / src.shape[1]); top_ = spec.get("fit_y", (base.shape[0] - ph_) // 2)
+    fill[top_:top_ + ph_] = cv2.resize(src, (fw, ph_), interpolation=cv2.INTER_LANCZOS4)[: base.shape[0] - top_]
+    base = fill
 bh, bw = base.shape[:2]
 
 # soft dark gradients top and bottom so text always reads
@@ -24,8 +31,9 @@ for y in range(H):
 grad = np.repeat(g[:, :, None], 3, axis=2)
 
 words, _ = layout_hook(spec["hook"], size=100, top=250)
-SF = F(SERIF, 84, 600)
-NS = len(spec["story"]); SY0 = 300; SH = 90 + 110 * NS
+SF = F(SERIF, 84, 600); _d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+while max(_d.textlength(l, font=SF) for l in spec["story"]) > 880: SF = F(SERIF, SF.size - 4, 600)
+NS = len(spec["story"]); SY0 = spec.get("story_y", 300); SH = 90 + 110 * NS
 story = [(text_sprite(l, SF, GOLD2 if i == NS - 1 else CREAM, shadow=False), SY0 + 70 + 55 + i * 110) for i, l in enumerate(spec["story"])]
 spanel = Image.new("RGBA", (980, SH), (0, 0, 0, 0)); d0 = ImageDraw.Draw(spanel)
 d0.rounded_rectangle([0, 0, 979, SH - 1], 40, fill=(11, 25, 17, 232))
@@ -53,17 +61,17 @@ def frame(t):
     ha = 1 - prog(t, 2.9, 3.3)
     if ha > 0:
         for i, (sp, x, y) in enumerate(words): paste_scaled(im, sp, x, y, out_back(prog(t, 0.04 * i, 0.04 * i + 0.3)), ha)
-    sa = 1 - prog(t, 9.0, 9.4)
+    SE = spec.get("story_end", 9.0); sa = 1 - prog(t, SE, SE + 0.4)
     spa = out_cubic(prog(t, 3.0, 3.4)) * sa
     if spa > 0: paste_scaled(im, spanel, W / 2, SY0 + SH / 2, 0.96 + 0.04 * spa, spa)
     for i, (sp, y) in enumerate(story):
         a = out_cubic(prog(t, 3.3 + 0.7 * i, 3.9 + 0.7 * i)) * sa
         if a > 0: paste_scaled(im, sp, W / 2, y + 30 * (1 - a), 1.0, a)
-    pa = out_cubic(prog(t, 5.6, 6.0)) * (1 - prog(t, 9.0, 9.4))
+    P0 = spec.get("panel_t", 5.6); pa = out_cubic(prog(t, P0, P0 + 0.4)) * (1 - prog(t, 9.0, 9.4))
     if pa > 0:
         p = panel.copy(); dd = ImageDraw.Draw(p)
         for i, sp in enumerate(item_sprites):
-            k = out_cubic(prog(t, 6.0 + 0.45 * i, 6.4 + 0.45 * i))
+            k = out_cubic(prog(t, P0 + 0.4 + 0.45 * i, P0 + 0.8 + 0.45 * i))
             if k > 0:
                 q = sp.copy(); q.putalpha(q.getchannel("A").point(lambda v: int(v * k)))
                 p.alpha_composite(q, ((pw - sp.width) // 2, int(92 + 92 * i + 20 * (1 - k))))
@@ -76,6 +84,6 @@ def frame(t):
 
 au = Audio(DUR, seed=7); au.bed(0.3, melody=[(0, 659), (0.5, 784), (1.0, 988), (1.5, 880), (2.2, 784), (2.7, 659), (3.2, 587)])
 for i in range(len(spec["story"])): au.bell(3.3 + 0.7 * i, 1319, 1.0, 0.05)
-for i in range(len(items)): au.pop(6.0 + 0.45 * i, 0.12)
+for i in range(len(items)): au.pop(spec.get("panel_t", 5.6) + 0.4 + 0.45 * i, 0.12)
 au.bell(9.3, 1568, 1.6, 0.09)
 encode(frame, DUR, out, au, preview)
