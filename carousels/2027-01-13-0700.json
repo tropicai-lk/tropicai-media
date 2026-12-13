@@ -1,0 +1,35 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "media/mung-beans.jpg",
+   "kicker": "From Thanamalwila",
+   "title": "Mung kiribath, the way home makes it.",
+   "sub": "Swipe for the recipe."
+  },
+  {
+   "type": "story",
+   "photo": "media/mung-beans.jpg",
+   "photo_h": 600,
+   "title": "Why mung kiribath?",
+   "body": "Milk rice is for new beginnings. Add mung beans and it becomes heartier, nuttier and more filling."
+  },
+  {
+   "type": "steps",
+   "title": "Mung kiribath at home",
+   "steps": [
+    "Dry roast the mung beans lightly, then boil until soft.",
+    "Cook rice with water until almost done.",
+    "Stir in the mung beans and thick coconut milk with a pinch of salt.",
+    "Spread on a plate, let it set, then cut into diamonds."
+   ]
+  },
+  {
+   "type": "cta",
+   "photo": "media/mung-beans.jpg",
+   "question": "Plain kiribath or mung kiribath?",
+   "body": "Tell us in the comments.",
+   "price": "Mung beans from Thanamalwila"
+  }
+ ]
+}

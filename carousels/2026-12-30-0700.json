@@ -1,0 +1,59 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "book/media/plate-oluhaal.jpg",
+   "kicker": "From Thanamalwila",
+   "title": "This rice grew in a lake.",
+   "sub": "Swipe to see how it reaches your plate."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/tw-tank.jpg",
+   "title": "It starts in the village tank",
+   "body": "In Thanamalwila, water lilies cover the village tanks. Their pods hold tiny seeds: olu haal."
+  },
+  {
+   "type": "steps",
+   "title": "From the tank to the pack",
+   "steps": [
+    "Pickers wade into the tank and gather the pods by hand, one by one.",
+    "The pods are washed.",
+    "They're sun dried.",
+    "Then husked to free the tiny seeds."
+   ],
+   "photo": "book/media/tw-waterlily.jpg"
+  },
+  {
+   "type": "steps",
+   "title": "How to cook it",
+   "steps": [
+    "Wash it.",
+    "Soak it overnight.",
+    "Boil it, just like rice."
+   ],
+   "photo": "book/media/pack-waterlily.jpg"
+  },
+  {
+   "type": "grid",
+   "title": "Two ways to eat it",
+   "items": [
+    [
+     "With curry",
+     "book/media/plate-oluhaal.jpg"
+    ],
+    [
+     "As a salad",
+     "book/media/salad-red.jpg"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/pack-waterlily.jpg",
+   "question": "Did you know rice could come from a water lily?",
+   "body": "Yes or no, tell us below.",
+   "price": "Olu haal from Thanamalwila"
+  }
+ ]
+}

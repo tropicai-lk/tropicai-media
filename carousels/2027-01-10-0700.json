@@ -1,0 +1,40 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "media/ranawara.jpg",
+   "kicker": "Village herbal teas",
+   "title": "The yellow flower tea village homes have brewed for generations.",
+   "sub": "Swipe to meet ranawara."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/pack-ranawara.jpg",
+   "photo_h": 600,
+   "title": "What is ranawara?",
+   "body": "A wild flowering shrub with bright yellow flowers. Ours comes from Hene mama in Thanamalwila."
+  },
+  {
+   "type": "steps",
+   "title": "How to brew it",
+   "steps": [
+    "Add a teaspoon to a cup of hot water.",
+    "Let it steep for about 5 minutes.",
+    "Strain, and add a little honey if you like."
+   ],
+   "photo": "media/ranawara.jpg"
+  },
+  {
+   "type": "tip",
+   "title": "A slower evening.",
+   "body": "No caffeine rush. Just a warm cup before the day ends.\n\nTraditional drink, not medical advice."
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/pack-ranawara.jpg",
+   "question": "Ranawara or beli mal: which would you brew tonight?",
+   "body": "Tell us in the comments.",
+   "price": "Ranawara from Thanamalwila"
+  }
+ ]
+}

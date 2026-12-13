@@ -1,0 +1,62 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "media/fizzy/shot-watermelon.jpg",
+   "kicker": "Ginger bug sodas",
+   "title": "How does a soda fizz without a gas canister?",
+   "sub": "Swipe for the old fashioned answer."
+  },
+  {
+   "type": "story",
+   "photo": "media/fizzy/fruit-watermelon.jpg",
+   "title": "Meet the ginger bug",
+   "body": "A living culture made from fresh ginger. It's how sodas were made long before factories."
+  },
+  {
+   "type": "steps",
+   "title": "How a ginger bug soda is made",
+   "steps": [
+    "Fresh ginger is left to ferment into a living culture: the ginger bug.",
+    "The bug goes into real fruit juice.",
+    "Bottled, it slowly ferments and makes its own fizz.",
+    "We sweeten it with bee honey."
+   ],
+   "photo": "media/fizzy/bottle-watermelon.jpg"
+  },
+  {
+   "type": "grid",
+   "title": "Pick your flavour",
+   "items": [
+    [
+     "Watermelon",
+     "media/fizzy/bottle-watermelon.jpg"
+    ],
+    [
+     "Pineapple",
+     "media/fizzy/bottle-pineapple.jpg"
+    ],
+    [
+     "Mango",
+     "media/fizzy/bottle-mango.jpg"
+    ],
+    [
+     "Pomegranate",
+     "media/fizzy/bottle-pomegranate.jpg"
+    ]
+   ]
+  },
+  {
+   "type": "tip",
+   "title": "Serve it ice cold.",
+   "body": "Straight from the fridge, over ice, with a slice of lime if you like."
+  },
+  {
+   "type": "cta",
+   "photo": "media/fizzy/shot-watermelon.jpg",
+   "question": "Which flavour would you open first?",
+   "body": "Tell us in the comments.",
+   "price": "Ginger bug soda  \u00b7  Rs 700"
+  }
+ ]
+}

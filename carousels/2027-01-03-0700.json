@@ -1,0 +1,47 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "book/media/dish-kurakkanroti.jpg",
+   "kicker": "Kurakkan, from Thanamalwila",
+   "title": "The grain with more calcium than milk.",
+   "sub": "Swipe for the numbers."
+  },
+  {
+   "type": "tip",
+   "title": "344 mg vs 120 mg",
+   "body": "Kurakkan has about 344 mg of calcium per 100 g. Milk has about 120 mg per 100 ml.\n\nSource: ICMR NIN Indian Food Composition Tables 2017."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/finger-millet.jpg",
+   "title": "What is kurakkan?",
+   "body": "Finger millet: a small reddish grain Sri Lankan villages have grown for generations, ground into flour."
+  },
+  {
+   "type": "steps",
+   "title": "Kurakkan roti in 4 steps",
+   "steps": [
+    "Mix kurakkan flour with grated coconut, chopped onion, green chilli and salt.",
+    "Add water a little at a time to make a soft dough.",
+    "Press into flat rounds.",
+    "Cook on a hot pan until both sides are done."
+   ],
+   "photo": "book/media/dish-kurakkanroti.jpg"
+  },
+  {
+   "type": "story",
+   "photo": "src/products/kurakkan-cookies.jpg",
+   "photo_h": 600,
+   "title": "Or have it as a cookie",
+   "body": "Our kurakkan cookies: kurakkan flour, butter, kithul treacle and ginger. Nothing else."
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/pack-fingermillet.jpg",
+   "question": "Roti or cookies: how would you try kurakkan?",
+   "body": "Tell us in the comments.",
+   "price": "Kurakkan from Thanamalwila"
+  }
+ ]
+}

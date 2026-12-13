@@ -1,0 +1,40 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "media/horse-gram.jpg",
+   "kicker": "An old village favourite",
+   "title": "Horse gram: the bean your grandparents knew.",
+   "sub": "Swipe to rediscover it."
+  },
+  {
+   "type": "story",
+   "photo": "media/horse-gram.jpg",
+   "photo_h": 600,
+   "title": "Meet kollu",
+   "body": "A small, flat, earthy bean that grows in Sri Lanka's dry zone and has been part of village cooking for generations."
+  },
+  {
+   "type": "steps",
+   "title": "How to cook it",
+   "steps": [
+    "Soak it overnight.",
+    "Boil until soft.",
+    "Temper with onion, curry leaves and chilli.",
+    "Serve with rice, or on its own."
+   ]
+  },
+  {
+   "type": "tip",
+   "title": "Small swap, once a week.",
+   "body": "Try it in place of dhal one day a week. Same comfort, a different bean."
+  },
+  {
+   "type": "cta",
+   "photo": "media/horse-gram.jpg",
+   "question": "Have you ever cooked horse gram?",
+   "body": "Yes or no, tell us below.",
+   "price": "Horse gram from Thanamalwila"
+  }
+ ]
+}
