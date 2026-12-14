@@ -56,7 +56,9 @@
    "photo": "media/fizzy/shot-watermelon.jpg",
    "question": "Which flavour would you open first?",
    "body": "Tell us in the comments.",
-   "price": "Ginger bug soda  \u00b7  Rs 700"
+   "price": "Ginger bug soda  \u00b7  Rs 700",
+   "keyword": "FIZZ",
+   "keyword_note": "and we'll pick your flavour"
   }
  ]
 }

@@ -1,9 +1,62 @@
-{"slides": [
- {"type": "hook", "photo": "book/media/plate-meneri.jpg", "kicker": "From Thanamalwila", "title": "One small swap for your rice.", "sub": "Not instead of rice. Just once a week. Swipe."},
- {"type": "story", "photo": "book/media/meneri-rice.jpg", "photo_h": 640, "title": "Meet meneri", "body": "A tiny golden millet that Sri Lankan villages have grown for generations."},
- {"type": "story", "photo": "book/media/tw-field.jpg", "title": "Grown on rain alone", "body": "On the land Hene mama works in Thanamalwila. Cut by hand, winnowed and sun dried."},
- {"type": "steps", "title": "Cook it like rice", "steps": ["Rinse the meneri.", "Add 2 cups of water.", "Simmer for about 15 minutes, until fluffy."], "photo": "book/media/pack-meneri.jpg"},
- {"type": "grid", "title": "Two ways to eat it", "items": [["With curry", "book/media/plate-meneri.jpg"], ["As a salad", "book/media/salad-meneri.jpg"]]},
- {"type": "tip", "title": "We're not asking you to give up rice.", "body": "Try meneri once a week, with the same curries you already love. That's the whole idea."},
- {"type": "cta", "photo": "book/media/pack-meneri.jpg", "question": "Would you try it once a week?", "body": "Yes or no, tell us in the comments.", "price": "Meneri from Thanamalwila"}
-]}
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "book/media/plate-meneri.jpg",
+   "kicker": "From Thanamalwila",
+   "title": "One small swap for your rice.",
+   "sub": "Not instead of rice. Just once a week. Swipe."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/meneri-rice.jpg",
+   "photo_h": 640,
+   "title": "Meet meneri",
+   "body": "A tiny golden millet that Sri Lankan villages have grown for generations."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/tw-field.jpg",
+   "title": "Grown on rain alone",
+   "body": "On the land Hene mama works in Thanamalwila. Cut by hand, winnowed and sun dried."
+  },
+  {
+   "type": "steps",
+   "title": "Cook it like rice",
+   "steps": [
+    "Rinse the meneri.",
+    "Add 2 cups of water.",
+    "Simmer for about 15 minutes, until fluffy."
+   ],
+   "photo": "book/media/pack-meneri.jpg"
+  },
+  {
+   "type": "grid",
+   "title": "Two ways to eat it",
+   "items": [
+    [
+     "With curry",
+     "book/media/plate-meneri.jpg"
+    ],
+    [
+     "As a salad",
+     "book/media/salad-meneri.jpg"
+    ]
+   ]
+  },
+  {
+   "type": "tip",
+   "title": "We're not asking you to give up rice.",
+   "body": "Try meneri once a week, with the same curries you already love. That's the whole idea."
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/pack-meneri.jpg",
+   "question": "Would you try it once a week?",
+   "body": "Yes or no, tell us in the comments.",
+   "price": "Meneri from Thanamalwila",
+   "keyword": "MENERI",
+   "keyword_note": "for 2 more meneri recipes"
+  }
+ ]
+}

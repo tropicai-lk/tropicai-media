@@ -2,34 +2,58 @@
  "slides": [
   {
    "type": "hook",
-   "photo": "media/mung-beans.jpg",
-   "kicker": "From Thanamalwila",
-   "title": "Mung kiribath, the way home makes it.",
-   "sub": "Swipe for the recipe."
+   "photo": "book/media/kithul-palm.jpg",
+   "kicker": "From Lakshapana",
+   "title": "7 things you didn't know about kithul.",
+   "sub": "Number 6 surprises most people. Swipe."
   },
   {
    "type": "story",
-   "photo": "media/mung-beans.jpg",
-   "photo_h": 600,
-   "title": "Why mung kiribath?",
-   "body": "Milk rice is for new beginnings. Add mung beans and it becomes heartier, nuttier and more filling."
+   "photo": "book/media/kithul-palm.jpg",
+   "title": "1. It comes from a wild palm",
+   "body": "Not sugar cane. Kithul is made from the sap of the kithul palm, which grows wild in the hills."
   },
   {
-   "type": "steps",
-   "title": "Mung kiribath at home",
-   "steps": [
-    "Dry roast the mung beans lightly, then boil until soft.",
-    "Cook rice with water until almost done.",
-    "Stir in the mung beans and thick coconut milk with a pinch of salt.",
-    "Spread on a plate, let it set, then cut into diamonds."
-   ]
+   "type": "story",
+   "photo": "book/media/lk-hills.jpg",
+   "title": "2. Someone climbs it every day",
+   "body": "In Lakshapana, tappers climb the palm once a day. Amare mama, Jayantha, Kapila and Sudu mahaththaya have done it for decades."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/k2-slice.jpg",
+   "title": "3. It starts with a flower",
+   "body": "The tapper binds and slices the palm's flower, and the sap begins to drip."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/k3-sap.jpg",
+   "title": "4. The sap falls into a clay pot",
+   "body": "A clay pot hangs under the flower to catch it, drop by drop."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/k5-treacle.jpg",
+   "title": "5. A wood fire does the rest",
+   "body": "The sap is boiled down slowly over a wood fire until it turns into dark treacle. Cook it further and it sets into jaggery."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/kithul-treacle.jpg",
+   "title": "6. Real treacle can bubble",
+   "body": "It's pure sap with nothing added, so it can ferment a little and build up gas. That's why we tell you not to tighten the lid."
+  },
+  {
+   "type": "tip",
+   "title": "7. It's part of Sri Lanka's heritage.",
+   "body": "Kithul tapping is listed on Sri Lanka's National Inventory of Intangible Cultural Heritage."
   },
   {
    "type": "cta",
-   "photo": "media/mung-beans.jpg",
-   "question": "Plain kiribath or mung kiribath?",
-   "body": "Tell us in the comments.",
-   "price": "Mung beans from Thanamalwila"
+   "photo": "book/media/dish-kiripani.jpg",
+   "question": "Which one did you already know?",
+   "body": "Tell us the number in the comments.",
+   "price": "Kithul treacle and jaggery from Lakshapana"
   }
  ]
 }

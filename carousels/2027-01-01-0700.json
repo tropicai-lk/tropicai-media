@@ -1,0 +1,47 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "src/products/pb-and-spread.jpg",
+   "kicker": "New year, new breakfasts",
+   "title": "10 ways to eat peanut butter in 2027.",
+   "sub": "Number 10 is the honest one. Swipe."
+  },
+  {
+   "type": "steps",
+   "title": "Ways 1 to 5",
+   "steps": [
+    "On toast, with banana slices.",
+    "Stirred into warm oats.",
+    "Blended into a smoothie.",
+    "As a dip for apple slices.",
+    "On pancakes, with a drizzle of honey."
+   ],
+   "photo": "src/products/peanut-butter.jpg"
+  },
+  {
+   "type": "steps",
+   "title": "Ways 6 to 10",
+   "steps": [
+    "Whisked into a satay style sauce with lime and chilli.",
+    "Spread on a warm roti for a quick snack.",
+    "Stuffed inside dates.",
+    "Baked into cookies.",
+    "Straight from the jar, with a spoon."
+   ],
+   "photo": "src/products/pb-and-spread.jpg"
+  },
+  {
+   "type": "tip",
+   "title": "What's in ours?",
+   "body": "Made with roasted peanuts, sweetened with bee honey."
+  },
+  {
+   "type": "cta",
+   "photo": "src/products/peanut-butter.jpg",
+   "question": "Which number are you trying first?",
+   "body": "Tell us below.",
+   "price": "Peanut butter 250 g  \u00b7  Rs 1,050"
+  }
+ ]
+}

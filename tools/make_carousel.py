@@ -49,6 +49,11 @@ def chrome(im, i, n, dark):
     f = F(MONT, 28, 700); t = f"{i + 1} / {n}"
     d.text((W - X0 - d.textlength(t, font=f), 72), t, font=f, fill=GOLD2 if dark else MUTED)
     wf = F(MONT, 28, 800); d.text((X0, 72), "TROPICAI", font=wf, fill=GOLD2 if dark else (120, 92, 40))
+    if i == 0:
+        tf = F(MONT, 26, 800); tag = "SAVE FOR LATER"
+        tw_ = d.textlength(tag, font=tf)
+        d.rounded_rectangle([X0, 1192, X0 + tw_ + 40, 1240], 24, outline=GOLD2 if dark else INK, width=2)
+        d.text((X0 + 20, 1203), tag, font=tf, fill=GOLD2 if dark else INK)
     if i < n - 1:
         sf = F(MONT, 30, 700); s = "Swipe  →"
         d.text((W - X0 - d.textlength(s, font=sf), 1200), s, font=sf, fill=fg)
@@ -124,6 +129,13 @@ def s_cta(sl):
     y = block(d, X0, y, sl.get("body", "Tell us in the comments."), F(MONT, 38, 500), MUTED) + 26
     if sl.get("price"): y = block(d, X0, y, sl["price"], F(MONT, 38, 700), (120, 92, 40)) + 10
     d.text((X0, y + 6), "tropicai.net", font=F(MONT, 44, 800), fill=GREEN)
+    if sl.get("keyword"):
+        kf = F(MONT, 34, 800); t = f"Comment {sl['keyword']}"
+        d.rounded_rectangle([X0, 1110, X0 + d.textlength(t, font=kf) + 48, 1170], 30, fill=GREEN)
+        d.text((X0 + 24, 1121), t, font=kf, fill=CREAM)
+        sf2 = F(MONT, 28, 600); d.text((X0 + d.textlength(t, font=kf) + 72, 1126), sl.get("keyword_note", "and we'll DM it to you"), font=sf2, fill=MUTED)
+    else:
+        d.text((X0, 1126), "Save this post for later.", font=F(MONT, 30, 700), fill=MUTED)
     return im, False
 
 KIND = {"hook": s_hook, "story": s_story, "steps": s_steps, "grid": s_grid, "tip": s_tip, "cta": s_cta}

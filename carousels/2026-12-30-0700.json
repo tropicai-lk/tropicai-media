@@ -53,7 +53,9 @@
    "photo": "book/media/pack-waterlily.jpg",
    "question": "Did you know rice could come from a water lily?",
    "body": "Yes or no, tell us below.",
-   "price": "Olu haal from Thanamalwila"
+   "price": "Olu haal from Thanamalwila",
+   "keyword": "OLU",
+   "keyword_note": "for our full cooking guide"
   }
  ]
 }
