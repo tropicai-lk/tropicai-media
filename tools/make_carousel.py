@@ -133,12 +133,30 @@ def s_cta(sl):
         kf = F(MONT, 34, 800); t = f"Comment {sl['keyword']}"
         d.rounded_rectangle([X0, 1110, X0 + d.textlength(t, font=kf) + 48, 1170], 30, fill=GREEN)
         d.text((X0 + 24, 1121), t, font=kf, fill=CREAM)
-        sf2 = F(MONT, 28, 600); d.text((X0 + d.textlength(t, font=kf) + 72, 1126), sl.get("keyword_note", "and we'll DM it to you"), font=sf2, fill=MUTED)
+        sf2 = F(MONT, 28, 600); d.text((X0 + d.textlength(t, font=kf) + 72, 1126), sl.get("keyword_note", "and we'll reply with it"), font=sf2, fill=MUTED)
     else:
         d.text((X0, 1126), "Save this post for later.", font=F(MONT, 30, 700), fill=MUTED)
     return im, False
 
-KIND = {"hook": s_hook, "story": s_story, "steps": s_steps, "grid": s_grid, "tip": s_tip, "cta": s_cta}
+def s_compare(sl):
+    """Side by side (15 Dec): a dark two column panel, ordinary on the left, real on the right, then why it matters."""
+    im = Image.new("RGBA", (W, H), CREAM + (255,)); d = ImageDraw.Draw(im)
+    y = block(d, X0, 160, sl.get("title", ""), F(SERIF, 60, 700), INK, lh=1.1) + 40 if sl.get("title") else 170
+    cw = (TW - 4) // 2; hf = F(SERIF, 40, 700); bf = F(MONT, 36, 600)
+    lh_ = max(block_h(d, sl["left"], bf, cw - 56, 1.3), block_h(d, sl["right"], bf, cw - 56, 1.3))
+    ph = 40 + 56 + 30 + lh_ + 40
+    d.rounded_rectangle([X0, y, X0 + TW, y + ph], 22, fill=(30, 24, 20))
+    d.line([(X0 + cw + 2, y + 30), (X0 + cw + 2, y + ph - 30)], fill=(90, 80, 66), width=2)
+    for k, (lab, txt, col) in enumerate(((sl.get("left_label", "ORDINARY"), sl["left"], (205, 196, 180)), (sl.get("right_label", "TROPICAI"), sl["right"], CREAM))):
+        x = X0 + 28 + k * (cw + 4)
+        d.text((x, y + 40), lab.upper(), font=hf, fill=(150, 140, 125) if k == 0 else GOLD2)
+        block(d, x, y + 40 + 56 + 30, txt, bf, col, cw - 56, 1.3)
+    y += ph + 54
+    if sl.get("why_bold"): y = block(d, X0, y, sl["why_bold"], F(MONT, 40, 800), INK, lh=1.3) + 18
+    if sl.get("why"): block(d, X0, y, sl["why"], F(MONT, 38, 500), MUTED, lh=1.38)
+    return im, False
+
+KIND = {"compare": s_compare, "hook": s_hook, "story": s_story, "steps": s_steps, "grid": s_grid, "tip": s_tip, "cta": s_cta}
 
 def main():
     spec = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)

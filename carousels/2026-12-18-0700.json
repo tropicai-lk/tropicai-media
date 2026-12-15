@@ -14,11 +14,12 @@
    "body": "We buy our peanuts directly from farmers in Thanamalwila, in Sri Lanka's dry zone. No middlemen in between."
   },
   {
-   "type": "story",
-   "photo": "media/peanuts.jpg",
-   "photo_h": 640,
-   "title": "Then we roast them ourselves",
-   "body": "In small batches, and flavour them by hand. Nothing leaves us that we haven't tasted."
+   "type": "compare",
+   "title": "Same snack. Very different story.",
+   "left": "A packet from the shelf. You don't know the farm, the farmer, or when it was roasted.",
+   "right": "Bought direct from farmers in Thanamalwila. Roasted by us in small batches and tasted before it leaves.",
+   "why_bold": "One you just eat. The other you can trace back to a field.",
+   "why": "No middlemen in between. That's the difference we care about."
   },
   {
    "type": "grid",
@@ -69,7 +70,7 @@
    "photo": "src/products/jars-four.jpg",
    "question": "If you could keep one jar for Christmas, which is it?",
    "body": "Classic, chocolate, kithul or spicy. Tell us below.",
-   "price": "Rs 550 a jar  \u00b7  100 g"
+   "price": "Rs 550 a jar  ·  100 g"
   }
  ]
 }
