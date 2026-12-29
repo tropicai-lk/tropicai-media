@@ -1,0 +1,50 @@
+{
+ "clip": "/mnt/user-data/uploads/Tropicai Media/Reel_showing_simmering_wild.mp4",
+ "clip_dur": 6.0,
+ "clip_w": 1280,
+ "clip_h": 720,
+ "captions": [
+  [
+   0.0,
+   1.5,
+   "Steaming rice…"
+  ],
+  [
+   1.5,
+   3.0,
+   "the smell of home…"
+  ],
+  [
+   3.0,
+   4.5,
+   "the plate you eat every day…"
+  ],
+  [
+   4.5,
+   6.0,
+   "What you're missing…"
+  ]
+ ],
+ "shots": [
+  {
+   "photo": "book/media/tw-tank.jpg",
+   "dur": 2.6,
+   "text": "…is rice that|grew in a lake."
+  },
+  {
+   "photo": "book/media/tw-waterlily.jpg",
+   "dur": 2.2,
+   "text": "Gathered by hand|in Thanamalwila."
+  },
+  {
+   "photo": "book/media/plate-oluhaal.jpg",
+   "dur": 2.4,
+   "text": "Wash. Soak overnight.|Boil like rice."
+  },
+  {
+   "photo": "book/media/pack-waterlily.jpg",
+   "dur": 2.2,
+   "text": "Olu haal"
+  }
+ ]
+}
