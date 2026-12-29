@@ -1,0 +1,84 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "book/media/dish-wattalappam.jpg",
+   "kicker": "Wednesday recipe",
+   "title": "Watalappan, the way Achchi made it.",
+   "sub": "Kithul jaggery, coconut milk, eggs. Swipe for the recipe."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/kithul-jaggery.jpg",
+   "title": "The secret is the jaggery",
+   "body": "Real kithul jaggery is what gives watalappan its deep colour and its warm caramel taste. Sugar can't do that."
+  },
+  {
+   "type": "ingredients",
+   "title": "You'll need",
+   "serves": "Serves 6",
+   "items": [
+    [
+     "250 g",
+     "kithul jaggery, grated"
+    ],
+    [
+     "¼ cup",
+     "water"
+    ],
+    [
+     "400 ml",
+     "thick coconut milk"
+    ],
+    [
+     "5",
+     "eggs"
+    ],
+    [
+     "½ tsp",
+     "cardamom powder"
+    ],
+    [
+     "a pinch",
+     "nutmeg and salt"
+    ],
+    [
+     "a handful",
+     "cashews, to top"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "Method",
+   "steps": [
+    "Melt the jaggery in the water on low heat. Cool and strain.",
+    "Beat the eggs gently. You want them mixed, not frothy.",
+    "Stir in the coconut milk, the jaggery, cardamom, nutmeg and salt. Strain the mix."
+   ],
+   "photo": "book/media/tea-jaggery.jpg"
+  },
+  {
+   "type": "steps",
+   "title": "Method",
+   "start": 4,
+   "steps": [
+    "Pour into small bowls or one dish and cover with foil.",
+    "Steam for 30 to 40 minutes, until just set with a slight wobble.",
+    "Cool, chill, and top with cashews before serving."
+   ],
+   "photo": "book/media/dish-wattalappam.jpg"
+  },
+  {
+   "type": "tip",
+   "title": "Don't whisk too hard.",
+   "body": "Air bubbles leave little holes. Stir gently and strain the mix, and it sets silky smooth."
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/pack-jaggery.jpg",
+   "question": "Who makes the best watalappan in your family?",
+   "body": "Tag them. Then send them this recipe."
+  }
+ ]
+}

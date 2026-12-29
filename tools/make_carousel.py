@@ -89,7 +89,7 @@ def s_steps(sl):
     for k in range(len(pts) - 1):
         d.line([(X0 + 34, pts[k][0] + 34), (X0 + 34, pts[k + 1][0] + 34)], fill=(201, 164, 92), width=4)
     for k, (yy, h) in enumerate(pts):
-        d.ellipse([X0, yy, X0 + 68, yy + 68], fill=GREEN); t = str(k + 1)
+        d.ellipse([X0, yy, X0 + 68, yy + 68], fill=GREEN); t = str(k + sl.get('start', 1))
         d.text((X0 + 34 - d.textlength(t, font=nf) / 2, yy + 12), t, font=nf, fill=GOLD2)
         block(d, X0 + 110, yy + 8, sl["steps"][k], bf, INK, TW - 110, 1.32)
     yb = pts[-1][0] + pts[-1][1] + 50
@@ -156,7 +156,22 @@ def s_compare(sl):
     if sl.get("why"): block(d, X0, y, sl["why"], F(MONT, 38, 500), MUTED, lh=1.38)
     return im, False
 
-KIND = {"compare": s_compare, "hook": s_hook, "story": s_story, "steps": s_steps, "grid": s_grid, "tip": s_tip, "cta": s_cta}
+def s_ingredients(sl):
+    """Recipe card ingredients (29 Dec): title, serves line, two column list of amount + ingredient."""
+    im = Image.new("RGBA", (W, H), CREAM + (255,)); d = ImageDraw.Draw(im)
+    y = block(d, X0, 170, sl.get("title", "You'll need"), F(SERIF, 72, 700), INK, lh=1.1) + 14
+    if sl.get("serves"): y = block(d, X0, y, sl["serves"], F(MONT, 32, 600), MUTED) + 30
+    else: y += 30
+    af = F(MONT, 36, 800); nf = F(MONT, 36, 500)
+    for amt, name in sl["items"]:
+        d.line([(X0, y - 18), (X0 + TW, y - 18)], fill=(220, 210, 190), width=2)
+        d.text((X0, y), amt, font=af, fill=(120, 92, 40))
+        yy = block(d, X0 + 330, y, name, nf, INK, TW - 330, 1.3)
+        y = max(y + 60, yy) + 26
+    if sl.get("note"): block(d, X0, max(y + 10, 1080), sl["note"], F(MONT, 30, 600), MUTED)
+    return im, False
+
+KIND = {"ingredients": s_ingredients, "compare": s_compare, "hook": s_hook, "story": s_story, "steps": s_steps, "grid": s_grid, "tip": s_tip, "cta": s_cta}
 
 def main():
     spec = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
