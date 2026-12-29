@@ -48,5 +48,7 @@ au = Audio(END, seed=7)
 for a, b, _ in caps: au.pop(a)
 au.impact(cdur, 0.6); au.whoosh(cdur - 0.15)
 for s in starts[1:]: au.whoosh(s - 0.1, 0.3, 0.08)
-au.bed(0.3)
+import music_lanka
+mus = music_lanka.make(END, spec.get('music_seed', 3), spec.get('mood', 'calm'))
+au.a[: len(mus)] = au.a[: len(mus)] * 0.45 + mus[: au.n] * 1.0
 encode(frame, END, out, au, [float(x) for x in sys.argv[3:]] or None)
