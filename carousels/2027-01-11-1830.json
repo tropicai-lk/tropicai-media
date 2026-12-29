@@ -1,0 +1,44 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "book/media/k7-mould.jpg",
+   "kicker": "Myth vs real",
+   "title": "Soft jaggery isn't a sign of real kithul.",
+   "sub": "Here's why ours sets firm. Swipe."
+  },
+  {
+   "type": "compare",
+   "title": "Two pieces of jaggery",
+   "left_label": "The soft one",
+   "left": "Soft enough to spread, almost like watalappan. Many people now expect this.",
+   "right_label": "Ours",
+   "right": "Poured into the mould, it sets firm.",
+   "why_bold": "Firm is not a fault.",
+   "why": "It comes down to how it's boiled and where it's made."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/k5-treacle.jpg",
+   "title": "It starts as treacle",
+   "body": "Kithul sap is boiled down over a wood fire into treacle. Keep boiling, and it sets into jaggery."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/lk-hills.jpg",
+   "title": "The hills help too",
+   "body": "Lakshapana sits in the cool hills. That cool air, and the way it's boiled, is why our jaggery sets firm."
+  },
+  {
+   "type": "tip",
+   "title": "So next time someone hands you soft jaggery…",
+   "body": "Ask how it was boiled, and where it came from."
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/kithul-jaggery.jpg",
+   "question": "Did you grow up thinking real jaggery had to be soft?",
+   "body": "Tell us below. No Sugar Added, ever."
+  }
+ ]
+}

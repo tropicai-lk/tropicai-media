@@ -188,4 +188,5 @@ def main():
     for q in parts + [vid, wav]: os.remove(q)
     print("\n".join(files))
 
-main()
+if __name__ == "__main__":
+    main()

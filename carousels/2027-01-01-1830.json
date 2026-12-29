@@ -1,0 +1,40 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "media/founders.jpg",
+   "kicker": "2026, looking back",
+   "title": "This year, two of us started something.",
+   "sub": "Here's what happened. Swipe."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/k3-sap.jpg",
+   "title": "We went up into the hills",
+   "body": "In Lakshapana we met the families who have tapped kithul palms for decades. They climb once a day."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/tw-tank.jpg",
+   "title": "We found food the village never lost",
+   "body": "In Thanamalwila, olu haal is gathered by wading into the tank. Meneri still grows on rain alone."
+  },
+  {
+   "type": "story",
+   "photo": "media/stall.jpg",
+   "title": "Then you came",
+   "body": "You stopped at our stall, tasted, asked the hard questions, and came back."
+  },
+  {
+   "type": "tip",
+   "title": "In 2027, one small swap at a time.",
+   "body": "We're not asking you to give up rice and curry. Just to try something real, once in a while."
+  },
+  {
+   "type": "cta",
+   "photo": "media/founders.jpg",
+   "question": "Here's to 2027. What should we bring to the table next?",
+   "body": "Tell us below. We read every comment."
+  }
+ ]
+}
