@@ -1,4 +1,4 @@
-"""Original calm music bed in a South Asian classical style, major scale only (Bilawal: Sa Re Ga Ma Pa Dha Ni).
+"""Original calm music bed (piano, flute and violin since 29 Dec; Sudam found the sitar odd). Earlier: South Asian classical style, major scale only (Bilawal: Sa Re Ga Ma Pa Dha Ni).
 Instruments, all synthesised here (safe to post anywhere): tanpura drone, sitar (with slides), violin (slow bowed
 long notes), bansuri style flute and soft tabla (keherwa theka). Calm tempo, sparse melody, quiet mix.
 usage: music_lanka.py out.wav seconds [seed] [mood: calm|bright]"""
@@ -56,49 +56,60 @@ def tabla(stroke, rng):
         return (0.10 * np.sin(2 * np.pi * 760 * t) * np.exp(-40 * t) + rng.standard_normal(len(t)) * 0.02 * np.exp(-80 * t)).astype(np.float32)
     return (tabla("ge", rng) + tabla("na", rng)).astype(np.float32)  # dha
 
+def piano(f, d, v=1.0):
+    """Soft felt piano: slightly stretched partials, faster decay for higher partials, gentle hammer."""
+    t = T(d); s = np.zeros(len(t))
+    for h in range(1, 9):
+        fh = f * h * np.sqrt(1 + 0.0004 * h * h)
+        s += (1 / h ** 1.3) * np.sin(2 * np.pi * fh * t) * np.exp(-(0.9 + 0.7 * h) * t * (f / 260) ** 0.3)
+    att = np.clip(t / 0.006, 0, 1); rel = np.clip((d - t) / 0.3, 0, 1)
+    return (s * att * rel * 0.18 * v).astype(np.float32)
+
 def make(dur, seed=3, mood="calm"):
-    rng = np.random.default_rng(seed); n = int(SR * dur); mix = np.zeros(n + SR * 4, np.float32)
-    sa = 261.63 if mood == "calm" else 293.66
-    hz = lambda deg: sa * 2 ** (MAJOR[deg] / 12)
+    """Piano, flute and violin. Major key, slow I V vi IV style progressions, a sparse flute melody on top,
+    violin holding long notes. Calm, subtle, quiet."""
+    rng = np.random.default_rng(seed); n = int(SR * dur); mix = np.zeros(n + SR * 5, np.float32)
+    key = 261.63 if mood == "calm" else 293.66
+    note = lambda semi: key * 2 ** (semi / 12)
     def add(t, sig, v=1.0):
         i = int(t * SR); j = min(len(mix), i + len(sig))
         if i < j: mix[i:j] += v * sig[: j - i]
-    add(0, tanpura(sa / 2, dur + 2), 1.0)
-    beat = 0.62 if mood == "calm" else 0.5
-    # gentle stepwise phrases in the major scale, each resting on a stable note
-    banks = [[[0, 1, 2, 3, 2, 1, 2], [2, 3, 4, 5, 4, 3, 2], [4, 5, 4, 3, 2, 1, 0]],
-             [[4, 3, 2, 3, 4, 5, 4], [5, 6, 7, 6, 5, 4, 4], [3, 2, 1, 2, 1, 0, 0]],
-             [[2, 1, 0, 1, 2, 4, 4], [4, 5, 6, 5, 4, 2, 2], [3, 2, 1, 0, 1, 0, 0]]]
-    phrases = banks[seed % len(banks)]
-    t = 0.9; k = 0; prev = None
-    while t < dur - 1.6:
-        ph = phrases[k % len(phrases)]; inst = "sitar" if k % 2 == 0 else "flute"
-        add(t, violin(hz(ph[0]) / 2, beat * len(ph) * 0.95), 1.0)  # long bowed note under the phrase
-        for i, deg in enumerate(ph):
-            if t > dur - 1.4: break
-            l = beat * (2 if i == len(ph) - 1 else 1)
-            if inst == "sitar":
-                slide = hz(prev) if (prev is not None and i in (0, 3) and prev != deg) else None
-                add(t, sitar(hz(deg), min(2.2, l * 3), slide), 1.0)
-            else:
-                add(t, flute(hz(deg) * 2, l * 1.05, rng), 1.0)
-            prev = deg; t += l
-        t += beat; k += 1
-    # soft keherwa theka: dha ge na ti | na ka dhi na  (very quiet, from the second bar)
-    theka = ["dha", "ge", "na", "ti", "na", "ti", "dha", "na"]; tb = 0.9 + beat * 8
-    while tb < dur - 1.0:
-        for i, s in enumerate(theka):
-            add(tb + i * beat / 2, tabla(s, rng), 0.55 if i in (0, 6) else 0.4)
-        tb += beat * 4
+    progs = [[0, 7, 9, 5], [0, 5, 7, 0], [9, 5, 0, 7], [0, 9, 5, 7]]
+    prog = progs[seed % len(progs)]
+    triad = {0: [0, 4, 7], 5: [5, 9, 12], 7: [7, 11, 14], 9: [9, 12, 16]}
+    bar = 2.8 if mood == "calm" else 2.3
+    # flute melody: chord tones and passing notes of the major scale, mostly stepwise
+    scale = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16]
+    t = 0.4; b = 0; mel_prev = 4
+    while t < dur - 0.8:
+        root = prog[b % len(prog)]; ch = triad[root]
+        # piano: low root, then a slow broken chord
+        add(t, piano(note(root - 12), bar + 1.0), 0.9)
+        for i, c in enumerate(ch):
+            add(t + 0.35 + i * bar / 4, piano(note(c), bar), 0.55)
+        # violin: one long note on the chord's third, an octave down, very soft
+        add(t, violin(note(ch[1] - 12), bar * 1.02), 0.6)
+        # flute: from the second bar, two or three notes a bar
+        if b >= 1 and t < dur - 1.8:
+            targets = [c % 12 for c in ch]
+            k = 2 if b % 2 else 3
+            for j in range(k):
+                cand = [i for i, sdeg in enumerate(scale) if abs(i - mel_prev) <= 2]
+                pick = min(cand, key=lambda i: (0 if scale[i] % 12 in targets else 1, abs(i - mel_prev), rng.random()))
+                if j == k - 1: pick = min([i for i in range(len(scale)) if scale[i] % 12 in targets], key=lambda i: abs(i - mel_prev))
+                mel_prev = pick
+                ln = bar / k
+                add(t + j * ln, flute(note(scale[pick]) * 2, ln * 1.1, rng), 0.75)
+        t += bar; b += 1
     m = mix[:n]
-    a_ = np.exp(-2 * np.pi * 5000 / SR)  # warm low pass
+    a_ = np.exp(-2 * np.pi * 6000 / SR)
     y = np.zeros_like(m); acc = 0.0
     for i in range(len(m)): acc = (1 - a_) * m[i] + a_ * acc; y[i] = acc
     m = y
-    fade = np.ones(n, np.float32); fi = int(0.8 * SR); fo = int(1.6 * SR)
+    fade = np.ones(n, np.float32); fi = int(0.6 * SR); fo = int(1.6 * SR)
     fade[:fi] = np.linspace(0, 1, fi); fade[-fo:] = np.linspace(1, 0, fo)
     m = m * fade
-    return (m / max(1e-6, np.abs(m).max()) * 0.5).astype(np.float32)  # quiet: peaks at half scale
+    return (m / max(1e-6, np.abs(m).max()) * 0.5).astype(np.float32)
 
 def save(path, a):
     with wave.open(path, "wb") as w:
