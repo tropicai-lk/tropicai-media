@@ -22,7 +22,7 @@ shots = [(s["photo"], s["dur"], s.get("text", "")) for s in spec["shots"]]
 photos = [cover(P(p), int(W * 1.12), int(H * 1.12)).convert("RGBA") for p, _, _ in shots]
 caps = spec["captions"]  # [[t_in, t_out, text], ...] over the clip
 cf = F(MONT, 82, 900); sf = F(SERIF, 86, 700)
-cap_sp = [text_sprite(c[2], cf, (255, 255, 255), stroke=5) for c in caps]
+cap_sp = [[text_sprite(l, cf, (255, 255, 255), stroke=5) for l in c[2].split("|")] for c in caps]
 shot_sp = [[text_sprite(l, sf, CREAM, stroke=5) for l in t.split("|")] if t else None for _, _, t in shots]
 starts = []; t0 = cdur
 for _, d, _ in shots: starts.append(t0); t0 += d
@@ -31,7 +31,8 @@ def frame(t):
     if t < cdur:
         f = clip_frame(int(t * FPS))
         for (a, b, _), sp in zip(caps, cap_sp):
-            if a <= t < b: paste_scaled(f, sp, W / 2, H * 0.42, out_back(prog(t, a, a + 0.25)))
+            if a <= t < b:
+                for j, l in enumerate(sp): paste_scaled(f, l, W / 2, H * 0.42 + j * 96, out_back(prog(t, a + 0.05 * j, a + 0.25 + 0.05 * j)))
         return f
     k = max(i for i, s in enumerate(starts) if t >= s); lt = t - starts[k]; d = shots[k][1]
     im = photos[k]; z = 1 + 0.06 * lt / d
@@ -50,5 +51,11 @@ au.impact(cdur, 0.6); au.whoosh(cdur - 0.15)
 for s in starts[1:]: au.whoosh(s - 0.1, 0.3, 0.08)
 import music_lanka
 mus = music_lanka.make(END, spec.get('music_seed', 3), spec.get('mood', 'calm'))
-au.a[: len(mus)] = au.a[: len(mus)] * 0.45 + mus[: au.n] * 1.0
-encode(frame, END, out, au, [float(x) for x in sys.argv[3:]] or None)
+au.a[: len(mus)] = au.a[: len(mus)] * 0.25 + mus[: au.n] * 1.0
+au.hook_hit = False
+prev = [float(x) for x in sys.argv[3:]] or None
+encode(frame, END, out, au, prev)
+if not prev:
+    tmp = out + '.ln.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-24:TP=-4:LRA=11', '-c:a', 'aac', '-b:a', '160k', tmp], check=True)
+    os.replace(tmp, out)
