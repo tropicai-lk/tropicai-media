@@ -1,0 +1,38 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "book/media/plate-oluhaal.jpg",
+   "kicker": "Starting this Saturday",
+   "title": "Lotus Rice Saturday.",
+   "sub": "Every Saturday, breakfast starts in a lake. Swipe to join."
+  },
+  {
+   "type": "story",
+   "photo": "book/media/tw-waterlily.jpg",
+   "title": "One slow breakfast a week",
+   "body": "Olu haal is the rice that grows under the water lilies in Thanamalwila's tanks. Every Saturday, we cook it for breakfast. Join us."
+  },
+  {
+   "type": "steps",
+   "title": "How to join",
+   "photo": "book/media/tw-tank.jpg",
+   "steps": [
+    "Make any breakfast with olu haal on a Saturday.",
+    "Post it and tag @tropicai with #LotusRiceSaturday.",
+    "Every Sunday we share our favourite plates on our page."
+   ]
+  },
+  {
+   "type": "tip",
+   "title": "Need an idea for this week?",
+   "body": "Soak it on Friday night. Boil it on Saturday morning. Serve it warm with pol sambol and a fried egg."
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/pack-waterlily.jpg",
+   "question": "Who's cooking with you this Saturday?",
+   "body": "Tag them. Save this for Friday night."
+  }
+ ]
+}
