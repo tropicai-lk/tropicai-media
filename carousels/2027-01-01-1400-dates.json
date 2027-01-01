@@ -1,0 +1,5 @@
+{"slides":[
+ {"type":"hook","photo":"photos/gemini-pb-dates.jpg","kicker":"Two ingredient recipe","title":"The best sweet bite on the table.","sub":"Dates and peanut butter. Swipe for how."},
+ {"type":"ingredients","title":"You'll need","serves":"Makes 12","items":[["12","soft dates"],["3 tbsp","Tropicai peanut butter"],["a pinch","flaky sea salt"],["a little","melted dark chocolate (optional)"]]},
+ {"type":"steps","title":"Method","photo":"photos/gemini-pb-dates.jpg","steps":["Slit each date down one side and take out the seed.","Fill each one with about 1 tsp peanut butter.","Sprinkle with salt, drizzle with chocolate, chill for 10 minutes."]},
+ {"type":"cta","photo":"book/media/jar-peanut-butter.jpg","question":"Who always brings dessert?","body":"Send this to them. Save it for your next visitors."}]}
