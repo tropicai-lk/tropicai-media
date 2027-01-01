@@ -1,0 +1,58 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "photos/gemini/smoothie.jpg",
+   "kicker": "Breakfast to go",
+   "title": "Breakfast you can drink on the way out.",
+   "sub": "Thirty seconds of blender noise. Swipe for how."
+  },
+  {
+   "type": "ingredients",
+   "title": "You'll need",
+   "serves": "Serves 1",
+   "items": [
+    [
+     "1",
+     "frozen banana"
+    ],
+    [
+     "1 tbsp",
+     "Tropicai peanut butter"
+    ],
+    [
+     "1 cup",
+     "cold milk"
+    ],
+    [
+     "2 tbsp",
+     "rolled oats"
+    ],
+    [
+     "1 tsp",
+     "honey"
+    ],
+    [
+     "a few",
+     "ice cubes"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "Method",
+   "photo": "photos/gemini/smoothie.jpg",
+   "steps": [
+    "Freeze a banana the night before.",
+    "Blend everything until smooth and thick.",
+    "Pour and top with crushed peanuts."
+   ]
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/jar-peanut-butter.jpg",
+   "question": "Which fruit would you add?",
+   "body": "Tell us below. Save this for busy mornings."
+  }
+ ]
+}

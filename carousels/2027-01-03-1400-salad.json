@@ -1,0 +1,66 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "photos/gemini/salad.jpg",
+   "kicker": "Lunch recipe",
+   "title": "The salad everyone asks about at lunch.",
+   "sub": "Water lily rice, mango and peanuts. Swipe for how."
+  },
+  {
+   "type": "ingredients",
+   "title": "You'll need",
+   "serves": "Serves 2",
+   "items": [
+    [
+     "1 cup",
+     "Tropicai olu haal"
+    ],
+    [
+     "1",
+     "ripe but firm mango"
+    ],
+    [
+     "1",
+     "cucumber"
+    ],
+    [
+     "1 small",
+     "red onion"
+    ],
+    [
+     "1",
+     "green chilli"
+    ],
+    [
+     "a handful",
+     "mint or coriander"
+    ],
+    [
+     "1",
+     "lime, juiced"
+    ],
+    [
+     "a handful",
+     "Tropicai raw peanuts"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "Method",
+   "photo": "photos/gemini/salad.jpg",
+   "steps": [
+    "Wash the olu haal, soak overnight, then boil like rice until soft. Cool.",
+    "Dry roast the peanuts in a pan until golden.",
+    "Toss everything with lime, salt and pepper. Peanuts on top."
+   ]
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/pack-waterlily.jpg",
+   "question": "Who brings the best lunch to work?",
+   "body": "Tag them. Save this for Monday."
+  }
+ ]
+}

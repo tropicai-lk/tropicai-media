@@ -1,0 +1,54 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "photos/gemini/icedtea.jpg",
+   "kicker": "No tea bag needed",
+   "title": "The iced tea that needs no tea bag.",
+   "sub": "Dried beli flowers, five minutes, one golden jug."
+  },
+  {
+   "type": "ingredients",
+   "title": "You'll need",
+   "serves": "Serves 2",
+   "items": [
+    [
+     "a small handful",
+     "Tropicai beli mal"
+    ],
+    [
+     "2 cups",
+     "water"
+    ],
+    [
+     "1",
+     "lime, juiced"
+    ],
+    [
+     "2 tsp",
+     "honey"
+    ],
+    [
+     "plenty of",
+     "ice and lime slices"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "Method",
+   "photo": "photos/gemini/icedtea.jpg",
+   "steps": [
+    "Simmer the beli mal in the water for about 5 minutes until golden.",
+    "Cool and strain.",
+    "Pour over ice, add lime and honey."
+   ]
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/pack-beli.jpg",
+   "question": "Hot or iced?",
+   "body": "Tell us how you drink it. A traditional drink, not medical advice."
+  }
+ ]
+}

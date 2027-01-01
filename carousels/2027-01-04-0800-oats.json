@@ -1,0 +1,58 @@
+{
+ "slides": [
+  {
+   "type": "hook",
+   "photo": "photos/gemini/oats.jpg",
+   "kicker": "Overnight breakfast",
+   "title": "Make it tonight, eat it at 7 am.",
+   "sub": "Chocolate oats that wait for you. Swipe for how."
+  },
+  {
+   "type": "ingredients",
+   "title": "You'll need",
+   "serves": "Serves 1",
+   "items": [
+    [
+     "½ cup",
+     "rolled oats"
+    ],
+    [
+     "½ cup",
+     "milk"
+    ],
+    [
+     "2 tbsp",
+     "thick curd or yoghurt"
+    ],
+    [
+     "1 tbsp",
+     "Tropicai peanut chocolate spread"
+    ],
+    [
+     "1 tsp",
+     "honey"
+    ],
+    [
+     "to top",
+     "banana and chocolate peanuts"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "Method",
+   "photo": "photos/gemini/oats.jpg",
+   "steps": [
+    "Stir everything together in a jar.",
+    "Close the lid and leave it in the fridge overnight.",
+    "In the morning stir, then add banana and chocolate peanuts."
+   ]
+  },
+  {
+   "type": "cta",
+   "photo": "book/media/jar-choc-spread.jpg",
+   "question": "Back to work this week?",
+   "body": "Save this for tonight. Send it to your office buddy."
+  }
+ ]
+}
